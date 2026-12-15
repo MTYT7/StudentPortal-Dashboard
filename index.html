@@ -499,8 +499,8 @@ function renderExamTimetables(){
  const openSite=value=>{
   let raw=value.trim();if(!raw)return;
   let url;
-  if(/^https?:\\/\\//i.test(raw))url=raw;
-  else if(/^[\\w-]+(\\.[\\w-]+)+( :\\d+)?(\\/.*)?$/.test(raw.replace(' :',':')))url='https://'+raw;
+  if(/^https?:\/\//i.test(raw))url=raw;
+  else if(/^[\w-]+(\.[\w-]+)+(:\d+)?(\/.*)?$/.test(raw))url='https://'+raw;
   else {status.textContent='Enter a website address (for example, maddox.page).';return;}
   try{
    const parsed=new URL(url);
