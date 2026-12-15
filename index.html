@@ -28,7 +28,7 @@ body{overflow:hidden}
 .sidebar .nav:hover{background:#333;color:#c5c9cc}
 .sidebar .nav.active{background:#3b3b3b;color:#f1f1f1}
 .sidebar .nav .ico{width:34px;height:34px;flex:0 0 34px;border:2px solid #414141;border-radius:50%;background:#292929;display:grid;place-items:center;color:#92999e;font-size:16px;box-shadow:0 0 0 3px #292929}
-.sidebar .nav .ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.sidebar .nav.active .ico{background:var(--cyan);color:#fff;border-color:var(--cyan);box-shadow:0 0 0 3px #292929}
+.sidebar .nav .ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.sidebar .nav.active .ico{background:var(--cyan);color:#fff;border-color:var(--cyan);box-shadow:0 0 0 3px #292929}
 .sidebar .nav[data-page="Homework"]{min-height:88px}
 .sidebar .nav[data-page="Homework"] span:last-child{max-width:175px}
 .sidebar .nav:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
@@ -75,14 +75,14 @@ a:hover{text-decoration:underline}
 <div class="layout">
 <aside class="sidebar" id="sidebar" aria-label="Main navigation">
  <a class="nav active" href="#dashboard" data-page="Dashboard" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></span><span>Dashboard</span></a>
- <a class="nav" href="#subjects" data-page="My Subjects"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h6"/></svg></span><span>My Subjects</span></a>
- <a class="nav" href="#timetable" data-page="My Timetable"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></span><span>My Timetable</span></a>
- <a class="nav" href="#attendance" data-page="Attendance"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/></svg></span><span>Attendance</span></a>
- <a class="nav" href="#behaviour" data-page="Behaviour"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8 12 4l9 4-9 4zM6 10v5c4 3 8 3 12 0v-5M12 12v8"/></svg></span><span>Behaviour</span></a>
- <a class="nav" href="#detentions" data-page="Detentions"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 2 6 5 9-3 3-5 4-5 9m10-18c0 5-2 6-5 9 3 3 5 4 5 9"/></svg></span><span>Detentions</span></a>
- <a class="nav" href="#reports" data-page="Reports"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h6"/></svg></span><span>Reports</span></a>
- <a class="nav" href="#exam-timetables" data-page="Exam Timetables"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M8 4v16M16 4v16M3 10h18M3 15h18"/></svg></span><span>Exam Timetables</span></a>
- <a class="nav" href="#homework" data-page="Homework"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4zM14 6l4 4"/></svg></span><span>Homework - View homework through teams</span></a>
+ <a class="nav" href="#subjects" data-page="My Subjects"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v5h4"/></svg></span><span>My Subjects</span></a>
+ <a class="nav" href="#timetable" data-page="My Timetable"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 13l2.5-2.5M9 3h6M12 3v3"/></svg></span><span>My Timetable</span></a>
+ <a class="nav" href="#attendance" data-page="Attendance"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span>Attendance</span></a>
+ <a class="nav" href="#behaviour" data-page="Behaviour"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-4 10 4-10 4zM5 10v4c4 3 10 3 14 0v-4M20 9v6"/></svg></span><span>Behaviour</span></a>
+ <a class="nav" href="#detentions" data-page="Detentions"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14M5 21h14M7 3l2 6 3 3 3-3 2-6M7 21l2-6 3-3 3 3 2 6"/></svg></span><span>Detentions</span></a>
+ <a class="nav" href="#reports" data-page="Reports"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 11h7M9 14h7M9 17h5"/></svg></span><span>Reports</span></a>
+ <a class="nav" href="#exam-timetables" data-page="Exam Timetables"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M6 9h2m2 0h8M6 12h2m2 0h8M6 15h2m2 0h8"/></svg></span><span>Exam Timetables</span></a>
+ <a class="nav" href="#homework" data-page="Homework"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 17 11-11 3 3L8 20l-4 1zM14.5 7.5l3 3"/></svg></span><span>Homework - View homework through teams</span></a>
  <a class="nav" href="#important-documents" data-page="Important Documents"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h4"/></svg></span><span>Important Documents</span></a>
 </aside>
 <main class="main">
