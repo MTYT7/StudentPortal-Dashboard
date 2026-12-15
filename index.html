@@ -3,156 +3,67 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Student Portal - Dashboard</title>
-<link rel="icon" type="image/webp" sizes="512x512" href="https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/c9/c7/65/c9c76559-093c-bc67-303a-79618ff9ef7c/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.webp">
-<link rel="shortcut icon" href="https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/c9/c7/65/c9c76559-093c-bc67-303a-79618ff9ef7c/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.webp">
-<link rel="apple-touch-icon" href="https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/c9/c7/65/c9c76559-093c-bc67-303a-79618ff9ef7c/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.webp">
+<link rel="icon" href="https://www.bromcomvle.com/favicon.ico">
+<link rel="shortcut icon" href="https://www.bromcomvle.com/favicon.ico">
 <meta name="theme-color" content="#ffffff">
 <style>
-:root{--red:#ef2028;--cyan:#08afd0;--green:#8bc34a;--orange:#ef563f;--ink:#59636b;--side:#292929;--bg:#e9edef}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px "Segoe UI",Arial,sans-serif;color:#65717a;min-width:320px}
-.top{height:84px;background:#fff;display:flex;align-items:center;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:5}
-.brand{height:84px;width:250px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;border-right:1px solid #eee;color:var(--red);font-size:22px;font-weight:700}
-.brand .logo{width:34px;height:50px;object-fit:contain;image-rendering:auto;flex:none}
-.hamb{width:58px;text-align:center;font-size:30px;color:#08a9c9}
-.school{display:flex;align-items:center;gap:14px;color:#08a9c9;font-size:23px;font-weight:650}
-.school .gwa-logo{width:82px;height:48px;object-fit:cover;object-position:center;display:block;flex:none}
-.topright{margin-left:auto;display:flex;align-items:center;gap:24px;padding:0 20px;color:#849098}
-.lang{border:1px solid #ddd;padding:10px 15px;background:#fff;color:#444}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#bbb,#555);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:bold}
-.gear{font-size:26px;color:#08a9c9}
-.layout{display:flex;min-height:calc(100vh - 84px)}
-.sidebar{width:250px;background:var(--side);flex:none;color:#8f969b}
-.sidebar{position:relative;padding:0 0 18px;overflow:hidden}
-.sidebar:before{content:"";position:absolute;left:37px;top:28px;bottom:30px;width:2px;background:#3b3b3b;z-index:0}
-.nav{position:relative;z-index:1;display:flex;align-items:center;min-height:56px;padding:10px 20px;gap:14px;border:0;border-bottom:1px solid #303030;font-size:15px;line-height:1.55;cursor:pointer;transition:background .15s,color .15s}
-.nav:hover{background:#343434;color:#e4e7e9}
-.nav.active{background:#3b3b3b;color:#fff;box-shadow:inset 3px 0 #08afd0}
-.nav .ico{width:35px;height:35px;flex:none;border:2px solid #414141;border-radius:50%;background:#292929;display:grid;place-items:center;color:#92999e;font-size:16px;box-shadow:0 0 0 3px #292929}
-.nav.active .ico{background:#08afd0;color:#fff;border:0;box-shadow:0 0 0 3px #292929}
-.nav:focus-visible{outline:2px solid #08afd0;outline-offset:-3px}
-.sidebar.collapsed{width:72px}
-.sidebar.collapsed .nav{justify-content:center;padding:10px 8px}
+:root{--red:#ed2028;--cyan:#08afd0;--green:#8bc34a;--orange:#ed563f;--ink:#65717a;--side:#292929;--bg:#e9edef}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font:16px "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+body{overflow:hidden}
+.top{height:64px;background:#fff;display:flex;align-items:center;border:1px solid #e2e2e2;position:relative;z-index:5;white-space:nowrap}
+.brand{height:64px;width:262px;flex:0 0 262px;display:flex;align-items:center;gap:12px;padding:0 18px;border-right:1px solid #eee;color:var(--red);font-size:22px;font-weight:700}
+.brand .logo{width:48px;height:54px;object-fit:contain;flex:none}
+.hamb{height:64px;width:60px;flex:0 0 60px;display:grid;place-items:center;border-right:1px solid #eee;font-size:30px;color:var(--cyan);cursor:pointer}
+.school{height:64px;display:flex;align-items:center;gap:14px;padding-left:12px;color:var(--cyan);font-size:22px;font-weight:650}
+.school .gwa-logo{width:48px;height:42px;object-fit:contain;display:block;flex:none}
+.topright{margin-left:auto;height:64px;display:flex;align-items:center;gap:20px;padding:0 18px;color:#92999d;font-size:15px}
+.lang{height:46px;min-width:150px;border:1px solid #ddd;padding:10px 12px;background:#fff;color:#333;display:flex;align-items:center;justify-content:space-between}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#c7d2d8,#505a63);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:bold}
+.gear{font-size:25px;color:var(--cyan);border-left:1px solid #eee;padding-left:18px}
+.layout{display:flex;height:calc(100vh - 64px);min-height:0}
+.sidebar{width:262px;flex:0 0 262px;height:100%;background:var(--side);color:#85898d;position:relative;padding:8px 0 16px;overflow-y:auto;overflow-x:hidden}
+.sidebar:before{content:"";position:absolute;left:38px;top:20px;bottom:20px;width:2px;background:#3b3b3b;z-index:0}
+.sidebar .nav{position:relative;z-index:1;display:flex;align-items:center;width:100%;min-height:52px;padding:8px 18px 8px 22px;gap:14px;background:transparent;border:0;color:#85898d;text-decoration:none;text-align:left;font:400 15px/1.5 "Segoe UI",Arial,sans-serif;cursor:pointer;transition:background .12s,color .12s}
+.sidebar .nav:hover{background:#333;color:#c5c9cc}
+.sidebar .nav.active{background:#3b3b3b;color:#f1f1f1}
+.sidebar .nav .ico{width:34px;height:34px;flex:0 0 34px;border:2px solid #414141;border-radius:50%;background:#292929;display:grid;place-items:center;color:#92999e;font-size:16px;box-shadow:0 0 0 3px #292929}
+.sidebar .nav.active .ico{background:var(--cyan);color:#fff;border-color:var(--cyan);box-shadow:0 0 0 3px #292929}
+.sidebar .nav[data-page="Homework"]{min-height:88px}
+.sidebar .nav[data-page="Homework"] span:last-child{max-width:175px}
+.sidebar .nav:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.sidebar.collapsed{width:72px;flex-basis:72px}
+.sidebar.collapsed .nav{justify-content:center;padding:9px 8px}
 .sidebar.collapsed .nav>span:not(.ico){display:none}
 .sidebar.collapsed:before{left:35px}
-
-.main{flex:1;min-width:0;padding:0 14px 30px;overflow:hidden}
-.crumb{height:58px;background:#fff;margin:0 -14px 14px;padding:0 24px;display:flex;align-items:center;gap:12px;color:#333;font-size:25px}
-.crumb em{font-size:15px;color:#a5a5a5}.where{margin-left:auto;font-size:13px;color:#aaa}.where b{font-size:15px;color:#65717a;font-weight:400}
-.columns{display:grid;grid-template-columns:1.04fr 1fr 1.05fr;gap:22px;align-items:start}
+.main{flex:1;min-width:0;min-height:0;height:100%;display:flex;flex-direction:column;padding:0 16px 0 14px;overflow:hidden}
+.crumb{height:55px;flex:0 0 55px;background:#fff;margin:0 -16px 12px -14px;padding:0 24px;display:flex;align-items:center;gap:12px;color:#28323a;font-size:25px;border-bottom:1px solid #ddd}
+.crumb em{font-size:15px;color:#a5a5a5;font-style:italic}
+.where{margin-left:auto;font-size:13px;color:#aaa}.where b{font-size:15px;color:#65717a;font-weight:400}
+.columns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:start;flex:1;min-height:0;overflow:auto;padding:0 20px 10px}
 .panel{background:#fff;margin-bottom:25px;box-shadow:0 1px 2px #d5dadd}
-.panelhead{height:78px;color:white;display:flex;align-items:center;padding:0 16px;gap:15px;font-size:20px;font-weight:400}
-.panelhead .symbol{font-size:37px;line-height:1}.panelhead button{margin-left:auto;border:0;background:#f7f7f7;color:#aaa;padding:8px 15px;font-size:14px}
+.panelhead{height:60px;color:white;display:flex;align-items:center;padding:0 10px;gap:14px;font-size:20px;font-weight:400}
+.panelhead .symbol{font-size:38px;line-height:1}
+.panelhead button{margin-left:auto;border:1px solid #ddd;background:#f7f7f7;color:#aaa;padding:8px 13px;font-size:14px;cursor:pointer}
+.panelhead button:hover{background:#fff;color:#65717a}
 .cyan{background:var(--cyan)}.green{background:var(--green)}.orange{background:var(--orange)}
 table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
-th{background:#06a9c9;color:#fff;text-align:left;font-weight:400;padding:11px 10px;border-right:1px solid #ffffff24}
+th{background:#06a9c9;color:#fff;text-align:left;font-weight:400;padding:10px 9px;border-right:1px solid #ffffff24;white-space:nowrap}
 .greenbox th{background:#85b944}.orangebox th{background:#ed533d}
-td{padding:10px;border-bottom:1px solid #ddd;vertical-align:top;line-height:1.4}
-a{color:#08a9c9;text-decoration:none}.attendance{min-height:300px}
-.atthead{height:118px;padding:16px;background:var(--green);color:#fff}.atthead .check{font-size:38px;float:left;margin-right:16px}.atthead strong{font-size:20px;font-weight:400}.atthead em{display:block;margin-top:8px}
-@media(max-width:1100px){.columns{grid-template-columns:1fr 1fr}.sidebar{width:205px}.brand{width:205px}.third{grid-column:1/-1}}
-@media(max-width:700px){.top{height:66px}.brand{height:66px;width:auto;font-size:18px;padding:0 12px}.school{font-size:0}.school small{font-size:9px}.topright{gap:8px;padding:0 8px}.lang{display:none}.layout{min-height:calc(100vh - 66px)}.sidebar{width:58px}.nav{padding:12px;justify-content:center}.nav span:not(.ico){display:none}.nav .ico{flex:none}.main{padding:0 8px}.crumb{margin:0 -8px 10px;padding:0 12px;font-size:20px}.where{display:none}.columns{grid-template-columns:1fr;gap:0}.third{grid-column:auto}.panelhead{height:65px}}
- 
-/* Bromcom-style left navigation */
-.sidebar{position:relative;width:250px;flex:0 0 250px;background:#292929;color:#858585;padding:0 0 18px;overflow:hidden}
-.sidebar:before{content:"";position:absolute;left:36px;top:28px;bottom:30px;width:2px;background:#3a3a3a;z-index:0}
-.sidebar .nav{position:relative;z-index:1;display:flex;align-items:center;width:100%;min-height:56px;padding:10px 15px;gap:14px;background:transparent;border:0;border-radius:0;color:#858585;text-decoration:none;text-align:left;font:400 16px/1.55 "Segoe UI",Arial,sans-serif;cursor:pointer;transition:background .12s,color .12s}
-.sidebar .nav:hover{background:#333;color:#bfc3c6}
-.sidebar .nav.active{background:#3b3b3b;color:#f1f1f1;box-shadow:none}
-.sidebar .nav .ico{width:36px;height:36px;flex:0 0 36px;border:2px solid #414141;border-radius:50%;background:#292929;display:grid;place-items:center;color:#92999e;font-size:16px;box-shadow:0 0 0 3px #292929}
-.sidebar .nav.active .ico{background:#08afd0;color:#fff;border-color:#08afd0;box-shadow:0 0 0 3px #292929}
-.sidebar .nav:focus-visible{outline:2px solid #08afd0;outline-offset:-2px}
-.sidebar.collapsed{width:72px;flex-basis:72px}
-.sidebar.collapsed .nav{justify-content:center;padding:10px 8px}
-.sidebar.collapsed .nav>span:not(.ico){display:none}
-.sidebar.collapsed:before{left:35px}
-.page-placeholder{background:#fff;padding:26px;margin:4px 0;min-height:220px;box-shadow:0 1px 2px #d5dadd}
+td{padding:9px;border-bottom:1px solid #ddd;vertical-align:top;line-height:1.35}
+a{color:#08a9c9;text-decoration:none}
+a:hover{text-decoration:underline}
+.attendance{min-height:300px}
+.atthead{height:118px;padding:15px;background:var(--green);color:#fff}
+.atthead .check{font-size:38px;float:left;margin-right:16px;line-height:1}
+.atthead strong{font-size:20px;font-weight:400}
+.atthead em{display:block;margin-top:8px}
+.footer{height:44px;flex:0 0 44px;background:#fff;border-top:1px solid #ddd;margin:0 -16px 0 -14px;padding:11px 14px;color:#999;font-size:14px}
+.page-placeholder{background:#fff;padding:26px;margin:4px 20px;min-height:220px;box-shadow:0 1px 2px #d5dadd}
 .page-placeholder h2{font-size:24px;font-weight:400;color:#59636b;margin:0 0 16px}
 .page-placeholder p{margin:0;color:#7c858b}
-@media(max-width:1100px){.sidebar{width:205px;flex-basis:205px}}
-@media(max-width:700px){.sidebar{width:58px;flex-basis:58px}.sidebar .nav{padding:12px;justify-content:center}.sidebar .nav>span:not(.ico){display:none}.sidebar:before{left:28px}}
-
-/* Final sidebar refinement */
-.sidebar{
-  width:310px;flex:0 0 310px;
-  background:#292929;
-  padding:0 0 24px;
-  overflow:visible;
-  isolation:isolate;
-}
-.sidebar:before{
-  left:42px;top:32px;bottom:0;
-  width:2px;
-  background:linear-gradient(to bottom,#424242 0%,#383838 92%,transparent 100%);
-}
-.sidebar .nav{
-  min-height:70px;
-  padding:11px 18px 11px 16px;
-  gap:17px;
-  color:#85898d;
-  font-size:18px;
-  line-height:1.5;
-  letter-spacing:.05px;
-  border:0;
-  position:relative;
-  transition:background .16s ease,color .16s ease;
-}
-.sidebar .nav:after{
-  content:"";
-  position:absolute;left:0;top:0;bottom:0;width:3px;
-  background:transparent;transition:background .16s ease;
-}
-.sidebar .nav:hover{
-  background:#323232;
-  color:#c5c9cc;
-}
-.sidebar .nav.active{
-  background:#3b3b3b;
-  color:#f5f5f5;
-}
-.sidebar .nav.active:after{background:#08afd0}
-.sidebar .nav .ico{
-  width:44px;height:44px;flex:0 0 44px;
-  border:2px solid #414141;
-  background:#292929;
-  color:#a0a5a9;
-  border-radius:50%;
-  font-size:18px;
-  box-shadow:0 0 0 4px #292929,0 1px 3px #111;
-  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
-}
-.sidebar .nav:hover .ico{border-color:#555b5f;color:#d0d4d7;transform:scale(1.03)}
-.sidebar .nav.active .ico{
-  width:48px;height:48px;flex-basis:48px;
-  margin-left:-2px;
-  background:#08afd0;
-  border:0;
-  color:#fff;
-  box-shadow:0 0 0 4px #292929,0 2px 6px #111;
-}
-.sidebar .nav:focus-visible{
-  outline:2px solid #08afd0;
-  outline-offset:-3px;
-  border-radius:2px;
-}
-.sidebar .nav[data-page="Homework"]{min-height:94px}
-.sidebar .nav[data-page="Homework"] span:last-child{max-width:215px}
-.sidebar .nav[data-page="Important Documents"]{min-height:70px}
-.sidebar.collapsed{width:76px;flex-basis:76px}
-.sidebar.collapsed .nav{justify-content:center;padding:11px 8px}
-.sidebar.collapsed .nav .ico{margin:0}
-.sidebar.collapsed .nav>span:not(.ico){display:none}
-.sidebar.collapsed:before{left:37px}
-@media(max-width:1100px){
- .sidebar{width:260px;flex-basis:260px}
- .sidebar .nav{font-size:16px}
-}
-@media(max-width:700px){
- .sidebar{width:64px;flex-basis:64px}
- .sidebar .nav{min-height:64px;padding:10px;justify-content:center}
- .sidebar .nav>span:not(.ico){display:none}
- .sidebar .nav .ico{width:40px;height:40px;flex-basis:40px}
- .sidebar .nav.active .ico{width:44px;height:44px;flex-basis:44px}
- .sidebar:before{left:31px}
-}
+@media(max-width:1250px){.columns{grid-template-columns:1fr 1fr}.third{grid-column:1/-1}.topright{gap:10px}.lang{min-width:120px}}
+@media(max-width:760px){body{overflow:auto}.top{height:60px}.brand{height:60px;width:auto;flex-basis:auto;font-size:17px;padding:0 9px;gap:7px}.brand .logo{width:36px;height:46px}.hamb{height:60px;width:44px;flex-basis:44px;font-size:25px}.school{font-size:0;gap:5px;padding-left:7px}.school .gwa-logo{width:42px;height:36px}.topright{gap:7px;padding:0 7px}.lang,.topright>span:first-of-type,.topright>b{display:none}.layout{height:calc(100vh - 60px)}.sidebar{width:62px;flex-basis:62px}.sidebar .nav{justify-content:center;padding:9px 6px}.sidebar .nav>span:not(.ico){display:none}.sidebar:before{left:30px}.main{padding:0 8px}.crumb{margin:0 -8px 10px;padding:0 12px;font-size:20px}.where{display:none}.columns{grid-template-columns:1fr;gap:0;padding:0 4px 10px}.third{grid-column:auto}.panelhead{height:58px}.footer{margin:0 -8px}}
 </style>
 </head>
 <body>
@@ -199,6 +110,7 @@ a{color:#08a9c9;text-decoration:none}.attendance{min-height:300px}
    </div>
   </section>
  </div>
+ <footer class="footer">© 2026 - Bromcom Computers Plc</footer>
 </main>
 </div>
 <script>
