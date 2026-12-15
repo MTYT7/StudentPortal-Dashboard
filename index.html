@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Portal - Dashboard</title>
+<style>
+:root{--red:#ef2028;--cyan:#08afd0;--green:#8bc34a;--orange:#ef563f;--ink:#59636b;--side:#292929;--bg:#e9edef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px "Segoe UI",Arial,sans-serif;color:#65717a;min-width:320px}
+.top{height:84px;background:#fff;display:flex;align-items:center;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:5}
+.brand{height:84px;width:250px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;border-right:1px solid #eee;color:var(--red);font-size:22px;font-weight:700}
+.brand .bots{font-size:30px;line-height:1}
+.hamb{width:58px;text-align:center;font-size:30px;color:#08a9c9}
+.school{display:flex;align-items:center;gap:14px;color:#08a9c9;font-size:23px;font-weight:650}
+.school small{font-size:10px;color:#82919a;border:2px solid #9caeb5;border-radius:50%;padding:8px}
+.topright{margin-left:auto;display:flex;align-items:center;gap:24px;padding:0 20px;color:#849098}
+.lang{border:1px solid #ddd;padding:10px 15px;background:#fff;color:#444}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#bbb,#555);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:bold}
+.gear{font-size:26px;color:#08a9c9}
+.layout{display:flex;min-height:calc(100vh - 84px)}
+.sidebar{width:250px;background:var(--side);flex:none;color:#8f969b}
+.nav{display:flex;align-items:center;min-height:56px;padding:10px 22px;gap:14px;border-bottom:1px solid #303030;font-size:15px}
+.nav.active{background:#3b3b3b;color:#fff}.nav .ico{width:30px;height:30px;border:1px solid #444;border-radius:50%;display:grid;place-items:center;color:#a9b1b5;font-size:16px}
+.nav.active .ico{background:#08afd0;color:white;border:0}
+.main{flex:1;min-width:0;padding:0 14px 30px;overflow:hidden}
+.crumb{height:58px;background:#fff;margin:0 -14px 14px;padding:0 24px;display:flex;align-items:center;gap:12px;color:#333;font-size:25px}
+.crumb em{font-size:15px;color:#a5a5a5}.where{margin-left:auto;font-size:13px;color:#aaa}.where b{font-size:15px;color:#65717a;font-weight:400}
+.columns{display:grid;grid-template-columns:1.04fr 1fr 1.05fr;gap:22px;align-items:start}
+.panel{background:#fff;margin-bottom:25px;box-shadow:0 1px 2px #d5dadd}
+.panelhead{height:78px;color:white;display:flex;align-items:center;padding:0 16px;gap:15px;font-size:20px;font-weight:400}
+.panelhead .symbol{font-size:37px;line-height:1}.panelhead button{margin-left:auto;border:0;background:#f7f7f7;color:#aaa;padding:8px 15px;font-size:14px}
+.cyan{background:var(--cyan)}.green{background:var(--green)}.orange{background:var(--orange)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th{background:#06a9c9;color:#fff;text-align:left;font-weight:400;padding:11px 10px;border-right:1px solid #ffffff24}
+.greenbox th{background:#85b944}.orangebox th{background:#ed533d}
+td{padding:10px;border-bottom:1px solid #ddd;vertical-align:top;line-height:1.4}
+a{color:#08a9c9;text-decoration:none}.attendance{min-height:300px}
+.atthead{height:118px;padding:16px;background:var(--green);color:#fff}.atthead .check{font-size:38px;float:left;margin-right:16px}.atthead strong{font-size:20px;font-weight:400}.atthead em{display:block;margin-top:8px}
+@media(max-width:1100px){.columns{grid-template-columns:1fr 1fr}.sidebar{width:205px}.brand{width:205px}.third{grid-column:1/-1}}
+@media(max-width:700px){.top{height:66px}.brand{height:66px;width:auto;font-size:18px;padding:0 12px}.school{font-size:0}.school small{font-size:9px}.topright{gap:8px;padding:0 8px}.lang{display:none}.layout{min-height:calc(100vh - 66px)}.sidebar{width:58px}.nav{padding:12px;justify-content:center}.nav span:not(.ico){display:none}.nav .ico{flex:none}.main{padding:0 8px}.crumb{margin:0 -8px 10px;padding:0 12px;font-size:20px}.where{display:none}.columns{grid-template-columns:1fr;gap:0}.third{grid-column:auto}.panelhead{height:65px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><span class="bots">♙♙</span><span>Student Portal</span></div>
+ <div class="hamb">☰</div><div class="school"><small>GWA</small>Great Western Academy</div>
+ <div class="topright"><div class="lang">🇬🇧 &nbsp; English　⌄</div><span style="font-size:24px">☎</span><span class="avatar">MT</span><b style="font-weight:500">Matthew TAYLOR　⌄</b><span class="gear">⚙</span></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="nav active"><span class="ico">⌂</span><span>Dashboard</span></div>
+ <div class="nav"><span class="ico">▤</span><span>My Subjects</span></div>
+ <div class="nav"><span class="ico">◷</span><span>My Timetable</span></div>
+ <div class="nav"><span class="ico">✓</span><span>Attendance</span></div>
+ <div class="nav"><span class="ico">♙</span><span>Behaviour</span></div>
+ <div class="nav"><span class="ico">⌛</span><span>Detentions</span></div>
+ <div class="nav"><span class="ico">▤</span><span>Reports</span></div>
+ <div class="nav"><span class="ico">▦</span><span>Exam Timetables</span></div>
+ <div class="nav"><span class="ico">✎</span><span>Homework - View homework through teams</span></div>
+ <div class="nav"><span class="ico">▧</span><span>Important Documents</span></div>
+</aside>
+<main class="main">
+ <div class="crumb"><span>⌂</span> Dashboard <em>Dashboard</em><div class="where">YOU ARE HERE:　<b>Home &gt; Dashboard</b></div></div>
+ <div class="columns">
+  <section>
+   <div class="panel"><div class="panelhead cyan"><span class="symbol">▤</span>My Subjects<button>More</button></div>
+    <table><thead><tr><th>Subject</th><th>Teacher</th></tr></thead><tbody>
+    <tr><td>Art</td><td>Mrs B Kalynka-Rogers</td></tr><tr><td>Computing</td><td>Mr S Wells</td></tr><tr><td>Dance</td><td>Mrs I Dragutu</td></tr><tr><td>Design Technology</td><td>Miss S Wrona</td></tr><tr><td>Drama</td><td>Miss N Purnell</td></tr><tr><td>English</td><td>Mrs H Lawrence</td></tr><tr><td>Enrichment</td><td>Mr R Eveleigh</td></tr><tr><td>French</td><td>Miss I Woolford</td></tr><tr><td>Geography</td><td>Mr A Weston</td></tr><tr><td>History</td><td>Ms S Wallace</td></tr><tr><td>Mathematics</td><td>Mrs R Kaur</td></tr><tr><td>Music</td><td></td></tr><tr><td>PE</td><td>Mr D Townsend</td></tr><tr><td>Philosophy and Religion</td><td>Mr A George</td></tr></tbody></table>
+   </div>
+  </section>
+  <section>
+   <div class="panel greenbox"><div class="panelhead green"><span class="symbol">◷</span>My Timetable<button>More</button></div>
+    <table><thead><tr><th>Period</th><th>Subject</th><th>Class</th><th>Teacher</th><th>Time</th></tr></thead><tbody>
+    <tr><td>AM</td><td>Tutorgroup</td><td>8A2</td><td>Mr J Ashby</td><td>08:30</td></tr><tr><td>1</td><td>Geography</td><td>8X/Ge2</td><td>Mr A Weston</td><td>08:50</td></tr><tr><td>2</td><td>Philosophy and Religion</td><td>8X/Pr2</td><td>Mr A George</td><td>09:40</td></tr><tr><td>3</td><td>Spanish</td><td>8X/Sp2</td><td>Miss M Garton-Jones</td><td>10:50</td></tr><tr><td>4</td><td>Computing</td><td>8X/Co3</td><td>Mr S Wells</td><td>11:40</td></tr><tr><td>PM</td><td>Tutorgroup</td><td>8A2</td><td>Mr J Ashby</td><td>13:10</td></tr><tr><td>5</td><td>Mathematics</td><td>8X/Ma1</td><td>Mrs R Kaur</td><td>13:30</td></tr><tr><td>6</td><td>English</td><td>8X/En1</td><td>Mrs H Lawrence</td><td>14:20</td></tr></tbody></table>
+   </div>
+   <div class="panel"><div class="panelhead orange"><span class="symbol">⌛</span>Detentions<button>More</button></div></div>
+  </section>
+  <section class="third">
+   <div class="panel orangebox"><div class="panelhead orange"><span class="symbol">▤</span>Reports<button>More</button></div>
+    <table><thead><tr><th>Published</th><th>Report</th></tr></thead><tbody><tr><td>20/07/2026</td><td><a href="#">2025-26 Report (Summer)</a></td></tr><tr><td>16/04/2026</td><td><a href="#">2025-26 Report (Spring)</a></td></tr><tr><td>08/01/2026</td><td><a href="#">2025-6 Report Part 2 (Autumn)</a></td></tr><tr><td>05/11/2025</td><td><a href="#">2025-26 Report (Autumn)</a></td></tr></tbody></table>
+   </div>
+   <div class="panel attendance"><div class="atthead"><span class="check">✔</span><strong>Attendance</strong><em>Is Matthew TAYLOR at school?</em></div>
+    <table class="greenbox"><thead><tr><th>Period</th><th>Subject</th><th>Mark</th></tr></thead><tbody><tr><td>AM</td><td><a href="#">8A2</a></td><td style="color:#8bc34a;font-size:24px">●</td></tr><tr><td>PM</td><td><a href="#">8A2</a></td><td style="color:#8bc34a;font-size:24px">●</td></tr></tbody></table>
+   </div>
+  </section>
+ </div>
+</main>
+</div>
+<script>
+document.querySelectorAll('.nav').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));item.classList.add('active')}));
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{b.textContent=b.textContent==='More'?'Close':'More'}));
+</script>
+</body></html>
