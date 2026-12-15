@@ -147,6 +147,7 @@ body.homework-theme .lg-card.revealed{background:linear-gradient(145deg,#0b8ca2,
 .webx-note{font-size:12px!important;color:#8499b2!important}
 .webx-side{padding:18px}.webx-side h3{margin:0 0 12px;font-size:16px}.webx-link{display:flex;align-items:center;justify-content:space-between;width:100%;margin:8px 0;padding:11px 12px;border:1px solid #e2e8f0;border-radius:9px;background:#fff;color:#26364b;text-align:left;cursor:pointer;font:inherit}.webx-link:hover{border-color:#38bdf8;background:#f0faff}
 .webx-status{padding:10px 13px;border-top:1px solid #2a3b51;color:#9fb2c9;font-size:12px;background:#142136}
+.webx-view{display:block;width:100%;height:min(68vh,720px);min-height:460px;border:0;background:#fff}.webx-browser{overflow:hidden}.webx-status{display:flex;align-items:center;justify-content:space-between;gap:12px}.webx-status a{color:#67d9f1;font-weight:700;white-space:nowrap}
 @media(max-width:760px){.webx-wrap{grid-template-columns:1fr}.webx-address{flex-wrap:wrap}.webx-address input{flex-basis:100%}}
 
 
@@ -480,31 +481,37 @@ function renderExamTimetables(){
  <div class="webx-wrap">
   <div class="webx-browser">
    <div class="webx-top"><i class="webx-dot"></i><i class="webx-dot"></i><i class="webx-dot"></i><span style="margin-left:8px;color:#c8d8e9;font-size:13px;font-weight:700">WEB EXPLORER</span></div>
-   <form class="webx-address" id="webxForm"><input id="webxInput" autocomplete="url" placeholder="Search the web or enter a website address…" aria-label="Search or enter a website address"><button class="webx-go" type="submit">Go ↗</button></form>
-   <div class="webx-start"><div class="webx-orb">⌕</div><h3>Where to next?</h3><p>Search the web or enter a website address to open it in a new tab.</p><p class="webx-note">Web Explorer opens websites directly. It does not route traffic through a proxy server.</p></div>
-   <div class="webx-status">Ready · Opens external websites in a separate tab</div>
+   <form class="webx-address" id="webxForm"><input id="webxInput" autocomplete="url" value="https://maddox.page" placeholder="Enter a website address…" aria-label="Website address"><button class="webx-go" type="submit">Go ↗</button></form>
+   <iframe class="webx-view" id="webxFrame" title="Maddox page browser" src="https://maddox.page" referrerpolicy="no-referrer"></iframe>
+   <div class="webx-status"><span id="webxStatus">Loading maddox.page inside the portal…</span><a id="webxExternal" href="https://maddox.page" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
   </div>
   <aside class="panel webx-side"><h3>Quick links</h3>
+   <button class="webx-link" data-webx="https://maddox.page">maddox.page <span>↗</span></button>
    <button class="webx-link" data-webx="https://www.bbc.co.uk/bitesize">BBC Bitesize <span>↗</span></button>
    <button class="webx-link" data-webx="https://www.mathsgenie.co.uk">Maths Genie <span>↗</span></button>
    <button class="webx-link" data-webx="https://www.physicsandmathstutor.com">Physics & Maths Tutor <span>↗</span></button>
    <button class="webx-link" data-webx="https://www.wikipedia.org">Wikipedia <span>↗</span></button>
-   <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px">Only visit websites you trust and follow your school's acceptable-use rules.</p>
+   <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px">Some websites block being displayed inside another page. If Maddox does that, use “Open in new tab”.</p>
   </aside>
  </div>`;
  const form=document.getElementById('webxForm'),input=document.getElementById('webxInput');
+ const frame=document.getElementById('webxFrame'),status=document.getElementById('webxStatus'),external=document.getElementById('webxExternal');
  const openSite=value=>{
   let raw=value.trim();if(!raw)return;
   let url;
-  if(/^https?:\/\//i.test(raw))url=raw;
-  else if(/^[\w-]+(\.[\w-]+)+(:\d+)?(\/.*)?$/.test(raw))url='https://'+raw;
-  else url='https://www.google.com/search?q='+encodeURIComponent(raw);
-  try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))return;window.open(parsed.href,'_blank','noopener,noreferrer');}catch(e){}
+  if(/^https?:\\/\\//i.test(raw))url=raw;
+  else if(/^[\\w-]+(\\.[\\w-]+)+( :\\d+)?(\\/.*)?$/.test(raw.replace(' :',':')))url='https://'+raw;
+  else {status.textContent='Enter a website address (for example, maddox.page).';return;}
+  try{
+   const parsed=new URL(url);
+   if(!['http:','https:'].includes(parsed.protocol))return;
+   url=parsed.href;input.value=url;external.href=url;status.textContent='Trying to load '+parsed.hostname+' inside the portal…';frame.src=url;
+  }catch(e){status.textContent='That address does not look valid.';}
  };
+ frame.addEventListener('load',()=>{status.textContent='Page response received. If the area is blank, this website may block embedded viewing.'});
  form.addEventListener('submit',e=>{e.preventDefault();openSite(input.value)});
  main.querySelectorAll('[data-webx]').forEach(b=>b.addEventListener('click',()=>openSite(b.dataset.webx)));
 }
-
 function showPage(page){
  if(gameCleanup){gameCleanup();gameCleanup=null;}activeGame=null;
  document.body.classList.toggle('homework-theme',page==='Homework');
