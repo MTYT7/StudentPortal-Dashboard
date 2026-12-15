@@ -217,11 +217,12 @@ const activities=[
 {name:'Pixel Sandbox',desc:'Paint sand, water, stone and fire into a tiny physics playground.',icon:'🧪',kind:'sand'},
 {name:'Target Smash',desc:'Hit the moving targets before the timer runs out.',icon:'🎯',kind:'target'},
 {name:'Math Sprint',desc:'Solve quick-fire arithmetic questions and build a streak.',icon:'➗',kind:'math'}
+,
+{name:'Neon Drift',desc:'Thread a neon street circuit, dodge traffic and chase a perfect high score.',icon:'🏎️',kind:'drift'},
+{name:'Starfall',desc:'Pilot a starfighter, blast incoming asteroids and survive the deep-space assault.',icon:'🚀',kind:'starfall'},
+{name:'Dungeon Dash',desc:'Explore a glowing dungeon, collect relics and outlast the creatures hunting you.',icon:'⚔️',kind:'dungeon'},
+{name:'Stack City',desc:'Drop moving blocks with precision and build the tallest tower you can.',icon:'🏙️',kind:'stack'}
 ];
-{"name":"Neon Drift","desc":"Thread a neon street circuit, dodge traffic and chase a perfect high score.","icon":"🏎️","kind":"drift"},
-{"name":"Starfall","desc":"Pilot a starfighter, blast incoming asteroids and survive the deep-space assault.","icon":"🚀","kind":"starfall"},
-{"name":"Dungeon Dash","desc":"Explore a glowing dungeon, collect relics and outlast the creatures hunting you.","icon":"⚔️","kind":"dungeon"},
-{"name":"Stack City","desc":"Drop moving blocks with precision and build the tallest tower you can.","icon":"🏙️","kind":"stack"}
 let activeGame=null,gameCleanup=null;
 function renderHomeworkHub(){
  const cards=activities.map((g,i)=>'<article class="study-card"><div class="study-card-top"><span class="study-card-icon">'+g.icon+'</span><h3>'+g.name+'</h3><span class="study-tag">'+(i===0?'FEATURED':'ARCADE')+'</span></div><p>'+g.desc+'</p><button class="game-btn" data-game="'+i+'">PLAY GAME　↗</button></article>').join('');
