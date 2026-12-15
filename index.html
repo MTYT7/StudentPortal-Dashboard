@@ -218,10 +218,14 @@ const activities=[
 {name:'Target Smash',desc:'Hit the moving targets before the timer runs out.',icon:'🎯',kind:'target'},
 {name:'Math Sprint',desc:'Solve quick-fire arithmetic questions and build a streak.',icon:'➗',kind:'math'}
 ];
+{"name":"Neon Drift","desc":"Thread a neon street circuit, dodge traffic and chase a perfect high score.","icon":"🏎️","kind":"drift"},
+{"name":"Starfall","desc":"Pilot a starfighter, blast incoming asteroids and survive the deep-space assault.","icon":"🚀","kind":"starfall"},
+{"name":"Dungeon Dash","desc":"Explore a glowing dungeon, collect relics and outlast the creatures hunting you.","icon":"⚔️","kind":"dungeon"},
+{"name":"Stack City","desc":"Drop moving blocks with precision and build the tallest tower you can.","icon":"🏙️","kind":"stack"}
 let activeGame=null,gameCleanup=null;
 function renderHomeworkHub(){
  const cards=activities.map((g,i)=>'<article class="study-card"><div class="study-card-top"><span class="study-card-icon">'+g.icon+'</span><h3>'+g.name+'</h3><span class="study-tag">'+(i===0?'FEATURED':'ARCADE')+'</span></div><p>'+g.desc+'</p><button class="game-btn" data-game="'+i+'">PLAY GAME　↗</button></article>').join('');
- main.innerHTML='<div class="crumb"><span>⌂</span> Homework <em>Arcade</em><div class="where">YOU ARE HERE:　<b>Home &gt; Homework</b></div></div><section class="study-hub"><div class="arcade-kicker">STUDENT PORTAL · GAME ZONE</div><div class="arcade-banner"><div><h2>THE HOMEWORK ARCADE</h2><p>Pick a game, beat your best score and keep the streak alive. Every game runs directly inside your portal.</p></div><div class="arcade-feature">BUILT-IN GAMES<strong>12</strong></div></div><div class="study-intro"><div><h2>Choose your game</h2><p>Original portal-made games, with no external game sites or embedded frames.</p></div></div><div class="study-grid">'+cards+'</div><div class="study-note">Your portal switches to its own dark arcade theme while Homework is open. Use your configured keyboard shortcut to return to the dashboard.</div></section><footer class="footer">© 2026 - Bromcom Computers Plc</footer>';
+ main.innerHTML='<div class="crumb"><span>⌂</span> Homework <em>Arcade</em><div class="where">YOU ARE HERE:　<b>Home &gt; Homework</b></div></div><section class="study-hub"><div class="arcade-kicker">STUDENT PORTAL · GAME ZONE</div><div class="arcade-banner"><div><h2>THE HOMEWORK ARCADE</h2><p>Pick a game, beat your best score and keep the streak alive. Every game runs directly inside your portal.</p></div><div class="arcade-feature">BUILT-IN GAMES<strong>'+activities.length+'</strong></div></div><div class="study-intro"><div><h2>Choose your game</h2><p>Original portal-made games, with no external game sites or embedded frames.</p></div></div><div class="study-grid">'+cards+'</div><div class="study-note">Your portal switches to its own dark arcade theme while Homework is open. Use your configured keyboard shortcut to return to the dashboard.</div></section><footer class="footer">© 2026 - Bromcom Computers Plc</footer>';
  main.querySelectorAll('[data-game]').forEach(btn=>btn.addEventListener('click',()=>openGame(Number(btn.dataset.game))));
 }
 function gameShell(g){
@@ -307,6 +311,126 @@ function openGame(index){
   }
   function step(){if(!crash&&!won){frame++;let oldGround=floor(x);if(keys.arrowright||keys.d)vx+=.12;if(keys.arrowleft||keys.a)vx-=.08;if(keys[' ' ]&&Math.abs(y-oldGround+28)<7)vy=-8;if(keys.arrowup||keys.w)av-=.003;if(keys.arrowdown||keys.s)av+=.003;vx=Math.max(-2,Math.min(7,vx));vy+=.34;x+=vx;y+=vy;let g=floor(x)-27;if(y>g){y=g;vy=0;angle*=.72;av*=.5}else{angle+=av;if(Math.abs(angle)>Math.PI*5){angle=0;flips++}}if(x>850)won=true;if(y>455||Math.abs(angle)>2.3&&Math.abs(vx)>2)crash=true;body.querySelector('#motoStatus').textContent='Speed '+Math.round(vx*12)+' km/h · '+(crash?'Crashed!':won?'Finish reached!':'Keep your balance!')}draw()}
   const loop=setInterval(step,1000/60);body.querySelector('#motoBtns').append(button('◀ Balance',()=>{angle-=.2}),button('Jump',()=>{if(Math.abs(y-floor(x)+27)<10)vy=-9}),button('Restart',()=>{x=70;y=300;vx=0;vy=0;angle=0;av=0;flips=0;crash=false;won=false}));draw();setCleanup(()=>{clearInterval(loop);document.removeEventListener('keydown',down);document.removeEventListener('keyup',up)});
+
+ }else if(['drift','starfall','dungeon','stack'].includes(g.kind)){
+  const names={drift:'NEON DRIFT',starfall:'STARFALL',dungeon:'DUNGEON DASH',stack:'STACK CITY'};
+  const subtitles={drift:'NIGHT CIRCUIT  //  ENDLESS RUN',starfall:'SECTOR 07  //  ASTEROID FIELD',dungeon:'THE SUNKEN KEEP  //  RELIC HUNT',stack:'SKYLINE PROJECT  //  PRECISION BUILD'};
+  body.innerHTML='<div class="lg-message" style="letter-spacing:2px;color:#79e7f5;font-weight:800">'+subtitles[g.kind]+'</div>'+canvas(900,460)+'<div class="lg-controls" id="newGameControls"></div><div class="lg-message" id="newGameStatus">Ready when you are.</div>';
+  const c=body.querySelector('canvas'),ctx=c.getContext('2d'),info=body.querySelector('#newGameStatus'),controls=body.querySelector('#newGameControls');
+  let raf=0,last=0,keys={},score=0,ended=false,started=false;
+  const addControl=(label,fn)=>controls.append(button(label,fn));
+  const keyDown=e=>{keys[e.key.toLowerCase()]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(g.kind==='stack'&&(e.key===' '||e.key==='Enter'))drop()};
+  const keyUp=e=>{keys[e.key.toLowerCase()]=false};
+  document.addEventListener('keydown',keyDown);document.addEventListener('keyup',keyUp);
+  const rounded=(x,y,w,h,r,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()};
+  const glow=(color,blur)=>{ctx.shadowColor=color;ctx.shadowBlur=blur};
+  function background(){
+   const gr=ctx.createLinearGradient(0,0,0,460);gr.addColorStop(0,'#071321');gr.addColorStop(.55,'#101d37');gr.addColorStop(1,'#17152f');ctx.fillStyle=gr;ctx.fillRect(0,0,900,460);
+   for(let i=0;i<75;i++){let x=(i*137)%900,y=(i*83)%420;ctx.fillStyle='rgba(180,225,255,'+(.12+(i%4)*.09)+')';ctx.fillRect(x,y,2,2)}
+  }
+  function overlay(title,sub){
+   ctx.fillStyle='rgba(3,9,20,.78)';ctx.fillRect(0,0,900,460);ctx.textAlign='center';glow('#38d9ed',22);ctx.fillStyle='#fff';ctx.font='900 48px system-ui';ctx.fillText(title,450,208);ctx.shadowBlur=0;ctx.fillStyle='#b9d5e5';ctx.font='17px system-ui';ctx.fillText(sub,450,245);ctx.font='12px system-ui';ctx.fillStyle='#63d9e9';ctx.fillText('PRESS RESTART TO RUN IT BACK',450,286);ctx.textAlign='left';
+  }
+  let state={};
+  function reset(){
+   score=0;ended=false;started=true;last=0;
+   if(g.kind==='drift')state={car:450,traffic:[],lines:0,speed:5,shake:0};
+   if(g.kind==='starfall')state={ship:450,shots:[],rocks:[],cool:0,hp:3,stars:Array.from({length:70},(_,i)=>({x:(i*127)%900,y:(i*71)%460,s:1+i%3}))};
+   if(g.kind==='dungeon')state={px:450,py:230,hp:3,relics:[],foes:[{x:130,y:110,hp:2},{x:760,y:330,hp:2}],slash:0,invuln:0};
+   if(g.kind==='stack')state={blocks:[{x:300,w:300,y:390}],moving:{x:0,w:300,y:350,dir:1},speed:3.1,level:1};
+   info.textContent='Score 0 · '+(g.kind==='dungeon'?'WASD / arrows to move · Space to strike':'Use the controls to play');
+   draw();if(!raf)raf=requestAnimationFrame(loop);
+  }
+  function drawDrift(dt){
+   background();
+   // perspective circuit
+   ctx.fillStyle='#202a42';ctx.beginPath();ctx.moveTo(190,0);ctx.lineTo(710,0);ctx.lineTo(900,460);ctx.lineTo(0,460);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='#55e5f4';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(190,0);ctx.lineTo(0,460);ctx.moveTo(710,0);ctx.lineTo(900,460);ctx.stroke();
+   for(let i=0;i<9;i++){let y=((i*75+state.lines)%540)-60;let w=3+y*.012;ctx.fillStyle='#d7e9f4';ctx.fillRect(447-w*2,y,w,25+y*.04);ctx.fillRect(453+w,y,w,25+y*.04)}
+   state.lines=(state.lines+state.speed*dt*.06)%75;
+   // skyline silhouettes
+   for(let i=0;i<14;i++){let x=i*70,y=65+(i*47)%80;ctx.fillStyle=i%2?'#172b46':'#1b2543';ctx.fillRect(x,y,42,130-y*.2);ctx.fillStyle='#f8b65c55';for(let k=0;k<4;k++)ctx.fillRect(x+7+k%2*17,y+12+k*16,5,7)}
+   if(Math.random()<.018*dt)state.traffic.push({x:[330,405,495,570][Math.floor(Math.random()*4)],y:-65,w:36,h:58,color:['#f45c7a','#a78bfa','#f6b94b'][Math.floor(Math.random()*3)]});
+   state.traffic.forEach(t=>t.y+=state.speed*dt*.12);
+   state.traffic=state.traffic.filter(t=>t.y<500);
+   state.traffic.forEach(t=>{glow(t.color,13);rounded(t.x-t.w/2,t.y,t.w,t.h,8,t.color);ctx.shadowBlur=0;rounded(t.x-t.w/2+5,t.y+9,t.w-10,16,4,'#182338');ctx.fillStyle='#fff';ctx.fillRect(t.x-13,t.y+4,8,3);ctx.fillRect(t.x+5,t.y+4,8,3)});
+   if(keys.arrowleft||keys.a)state.car-=7*dt;if(keys.arrowright||keys.d)state.car+=7*dt;state.car=Math.max(260,Math.min(640,state.car));
+   const carY=350;glow('#18e8ff',18);rounded(state.car-23,carY,46,76,12,'#13c9e6');ctx.shadowBlur=0;rounded(state.car-15,carY+10,30,25,7,'#10233a');rounded(state.car-15,carY+43,30,17,5,'#a5f3fc');ctx.fillStyle='#f8fafc';ctx.fillRect(state.car-26,carY+12,5,14);ctx.fillRect(state.car+21,carY+12,5,14);
+   ctx.fillStyle='#e5e7eb';ctx.font='bold 12px system-ui';ctx.fillText('NIGHT RUN',28,34);ctx.fillStyle='#a5b4fc';ctx.font='13px system-ui';ctx.fillText('DISTANCE  '+Math.floor(score*14)+' m',28,57);
+   if(state.traffic.some(t=>Math.abs(t.x-state.car)<36&&t.y+58>carY&&t.y<carY+70)){ended=true}
+   score+=dt*.06;state.speed=Math.min(10,5+score*.018);
+   if(ended)overlay('WIPEOUT',Math.floor(score*14)+' metres · score '+Math.floor(score*10));
+  }
+  function drawStarfall(dt){
+   background();state.stars.forEach(s=>{s.y+=s.s*dt*.045;if(s.y>460){s.y=0;s.x=Math.random()*900}ctx.fillStyle='#9bdcfb';ctx.globalAlpha=.35+s.s*.18;ctx.fillRect(s.x,s.y,s.s,s.s);ctx.globalAlpha=1});
+   if(keys.arrowleft||keys.a)state.ship-=7*dt;if(keys.arrowright||keys.d)state.ship+=7*dt;if(keys.arrowup||keys.w)state.ship-=4*dt;if(keys.arrowdown||keys.s)state.ship+=4*dt;state.ship=Math.max(35,Math.min(865,state.ship));
+   state.cool-=dt;if((keys[' ']||keys.enter)&&state.cool<=0){state.shots.push({x:state.ship,y:375});state.cool=11}
+   if(Math.random()<.035*dt)state.rocks.push({x:25+Math.random()*850,y:-25,r:13+Math.random()*17,v:1.5+Math.random()*2,spin:Math.random()*6});
+   state.shots.forEach(b=>b.y-=9*dt);state.rocks.forEach(r=>{r.y+=r.v*dt;r.spin+=.03*dt});
+   state.shots=state.shots.filter(b=>b.y>-10);
+   for(let r of state.rocks)for(let b of state.shots){if(!r.dead&&Math.hypot(r.x-b.x,r.y-b.y)<r.r+5){r.dead=true;b.dead=true;score+=10}}
+   state.rocks=state.rocks.filter(r=>!r.dead&&r.y<490);state.shots=state.shots.filter(b=>!b.dead);
+   state.rocks.forEach(r=>{ctx.save();ctx.translate(r.x,r.y);ctx.rotate(r.spin);glow('#ff9a62',12);ctx.fillStyle='#9b6a67';ctx.beginPath();for(let i=0;i<9;i++){let a=i*Math.PI*2/9,rad=r.r*(.75+(i%3)*.1);ctx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad)}ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#e7a18c';ctx.stroke();ctx.restore();if(Math.hypot(r.x-state.ship,r.y-395)<r.r+16){r.dead=true;state.hp--;if(state.hp<=0)ended=true}});
+   state.shots.forEach(b=>{glow('#72f7ff',14);ctx.fillStyle='#d9ffff';ctx.fillRect(b.x-2,b.y-12,4,16);ctx.shadowBlur=0});
+   ctx.save();ctx.translate(state.ship,395);glow('#42e9ff',18);ctx.fillStyle='#7cecff';ctx.beginPath();ctx.moveTo(0,-27);ctx.lineTo(22,23);ctx.lineTo(0,13);ctx.lineTo(-22,23);ctx.closePath();ctx.fill();ctx.fillStyle='#f8b85e';ctx.beginPath();ctx.moveTo(-7,19);ctx.lineTo(0,38+Math.random()*8);ctx.lineTo(7,19);ctx.fill();ctx.restore();ctx.shadowBlur=0;
+   ctx.fillStyle='#fff';ctx.font='bold 15px system-ui';ctx.fillText('SCORE '+score,25,35);ctx.fillStyle='#fb7185';ctx.fillText('♥ '.repeat(state.hp),25,60);
+   if(ended)overlay('SHIP LOST','Asteroids destroyed: '+score/10+' · final score '+score);
+  }
+  function drawDungeon(dt){
+   background();ctx.fillStyle='#26334b';ctx.fillRect(70,45,760,370);ctx.strokeStyle='#6e789c';ctx.lineWidth=5;ctx.strokeRect(70,45,760,370);
+   for(let y=55;y<410;y+=38)for(let x=80;x<820;x+=38){ctx.strokeStyle='#ffffff0b';ctx.strokeRect(x,y,38,38)}
+   // torches
+   [95,805].forEach(x=>{glow('#ffad5c',25);ctx.fillStyle='#ffba67';ctx.beginPath();ctx.arc(x,80,6+Math.sin(Date.now()/130)*2,0,7);ctx.fill();ctx.shadowBlur=0});
+   if(Math.random()<.018*dt&&state.relics.length<7)state.relics.push({x:110+Math.random()*680,y:90+Math.random()*280,phase:Math.random()*7});
+   state.relics.forEach(r=>{r.phase+=.04*dt;glow('#f8d46b',18);ctx.fillStyle='#ffe58b';ctx.save();ctx.translate(r.x,r.y+Math.sin(r.phase)*5);ctx.rotate(Math.PI/4);ctx.fillRect(-8,-8,16,16);ctx.restore();ctx.shadowBlur=0});
+   if(keys.arrowleft||keys.a)state.px-=4.5*dt;if(keys.arrowright||keys.d)state.px+=4.5*dt;if(keys.arrowup||keys.w)state.py-=4.5*dt;if(keys.arrowdown||keys.s)state.py+=4.5*dt;state.px=Math.max(92,Math.min(808,state.px));state.py=Math.max(68,Math.min(392,state.py));
+   state.foes.forEach(f=>{let dx=state.px-f.x,dy=state.py-f.y,d=Math.hypot(dx,dy)||1;f.x+=dx/d*1.1*dt;f.y+=dy/d*1.1*dt;glow('#f36c87',13);ctx.fillStyle='#c34f70';ctx.beginPath();ctx.arc(f.x,f.y,15,0,7);ctx.fill();ctx.fillStyle='#ffe2a8';ctx.fillRect(f.x-6,f.y-3,4,4);ctx.fillRect(f.x+3,f.y-3,4,4);ctx.shadowBlur=0;if(d<27&&state.invuln<=0){state.hp--;state.invuln=65;if(state.hp<=0)ended=true}});
+   state.invuln=Math.max(0,state.invuln-dt);
+   for(let i=state.relics.length-1;i>=0;i--)if(Math.hypot(state.px-state.relics[i].x,state.py-state.relics[i].y)<24){state.relics.splice(i,1);score+=25}
+   ctx.save();ctx.translate(state.px,state.py);glow('#5ce7f4',17);ctx.fillStyle='#54c8df';ctx.beginPath();ctx.arc(0,0,14,0,7);ctx.fill();ctx.fillStyle='#f1e4c9';ctx.fillRect(-8,-5,16,5);ctx.fillStyle='#8da3bf';ctx.fillRect(-4,-18,8,9);ctx.restore();ctx.shadowBlur=0;
+   if(state.slash>0){glow('#fff0a6',18);ctx.strokeStyle='#fff0a6';ctx.lineWidth=7;ctx.beginPath();ctx.arc(state.px,state.py,42,-1.3,1.3);ctx.stroke();ctx.shadowBlur=0;state.foes=state.foes.filter(f=>{if(Math.hypot(f.x-state.px,f.y-state.py)<62){score+=50;return false}return true});state.slash-=dt}
+   if(keys[' ']&&state.slash<=0)state.slash=9;
+   ctx.fillStyle='#f8fafc';ctx.font='bold 15px system-ui';ctx.fillText('RELICS '+Math.floor(score/25),90,30);ctx.fillStyle='#fb7185';ctx.fillText('♥ '.repeat(state.hp),750,30);
+   if(state.foes.length===0){state.foes.push({x:120+Math.random()*660,y:90+Math.random()*280},{x:120+Math.random()*660,y:90+Math.random()*280});}
+   if(ended)overlay('THE KEEP CLAIMS YOU','Relic score '+score+' · survive longer next run');
+  }
+  function drawStack(dt){
+   background();ctx.fillStyle='#162b43';for(let i=0;i<11;i++){let x=i*90;ctx.fillRect(x,170+(i*43)%110,52,290);ctx.fillStyle='#f4c77a55';for(let j=0;j<5;j++)ctx.fillRect(x+8,185+(i*43)%110+j*24,8,10);ctx.fillStyle='#162b43'}
+   ctx.fillStyle='#a5b4fc';ctx.font='bold 13px system-ui';ctx.fillText('FLOOR '+state.level+'  /  SKYLINE HEIGHT',28,34);
+   const top=state.blocks[state.blocks.length-1],m=state.moving;
+   m.x+=state.speed*m.dir*dt*.12;if(m.x+m.w>800)m.dir=-1;if(m.x<100)m.dir=1;
+   // base platform
+   rounded(95,410,710,18,5,'#42516b');
+   state.blocks.forEach((b,i)=>{let hue=(190+i*17)%360;ctx.fillStyle='hsl('+hue+' 72% 58%)';ctx.shadowColor='hsl('+hue+' 90% 60%)';ctx.shadowBlur=12;ctx.fillRect(b.x,b.y,b.w,20);ctx.shadowBlur=0;ctx.fillStyle='#ffffff44';ctx.fillRect(b.x,b.y,b.w,4)});
+   ctx.fillStyle='#e7faff';ctx.shadowColor='#55e7ff';ctx.shadowBlur=14;ctx.fillRect(m.x,m.y,m.w,20);ctx.shadowBlur=0;
+   ctx.fillStyle='#fff';ctx.font='bold 18px system-ui';ctx.fillText('BLOCKS '+(state.blocks.length-1),28,65);
+   if(ended)overlay('TOWER DOWN','You built '+(state.blocks.length-1)+' floors · score '+score);
+  }
+  function drop(){
+   if(g.kind!=='stack'||ended||!started)return;
+   const m=state.moving,top=state.blocks[state.blocks.length-1],left=Math.max(m.x,top.x),right=Math.min(m.x+m.w,top.x+top.w),w=right-left;
+   if(w<12){ended=true;drawStack(0);overlay('MISSED!','Tower height '+(state.blocks.length-1)+' · score '+score);return}
+   const perfect=Math.abs(w-m.w)<7;state.blocks.push({x:left,w,y:top.y-20});score+=Math.round(w)+(perfect?100:0);state.level++;state.speed=Math.min(8,state.speed+.18);
+   state.moving={x:100,y:top.y-40,w,dir:1};if(state.moving.y<40){ended=true;overlay('SKYLINE COMPLETE','Final score '+score);return}
+   info.textContent='Floors '+(state.blocks.length-1)+' · Score '+score+(perfect?' · PERFECT DROP!':'');
+  }
+  function draw(dt){
+   if(g.kind==='drift')drawDrift(dt);
+   if(g.kind==='starfall')drawStarfall(dt);
+   if(g.kind==='dungeon')drawDungeon(dt);
+   if(g.kind==='stack')drawStack(dt);
+   if(g.kind==='stack'&&ended)overlay('TOWER DOWN','You built '+(state.blocks.length-1)+' floors · score '+score);
+   if(g.kind!=='stack'&&ended&&g.kind==='drift')overlay('WIPEOUT',Math.floor(score*14)+' metres · score '+Math.floor(score*10));
+  }
+  function loop(t){if(!started)return;let dt=Math.min(2,(t-last)/16.67||1);last=t;if(!ended)draw(dt);raf=requestAnimationFrame(loop)}
+  c.addEventListener('pointerdown',()=>{if(g.kind==='stack')drop();else if(g.kind==='dungeon'&&state.slash<=0)state.slash=9});
+  addControl('↻ Restart',reset);
+  if(g.kind==='drift')info.textContent='A / D or ← / → to steer · avoid the traffic';
+  if(g.kind==='starfall')info.textContent='WASD / arrows to fly · hold SPACE to fire';
+  if(g.kind==='dungeon')info.textContent='WASD / arrows to move · SPACE or tap to slash · collect gold relics';
+  if(g.kind==='stack')info.textContent='Click the canvas or press SPACE to drop each moving block';
+  setCleanup(()=>{cancelAnimationFrame(raf);document.removeEventListener('keydown',keyDown);document.removeEventListener('keyup',keyUp);started=false});
+  reset();
  }else if(['snake','pong','breakout','sand','target','math'].includes(g.kind)){
   body.innerHTML='<div class="lg-message" id="gameInfo">Use the keyboard or controls below.</div>'+canvas(800,420)+'<div class="lg-pad" id="gameControls"></div>';
   const c=body.querySelector('canvas'),ctx=c.getContext('2d'),info=body.querySelector('#gameInfo'),controls=body.querySelector('#gameControls');let timer=null,keys={},score=0;
