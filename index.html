@@ -149,6 +149,24 @@ body.homework-theme .lg-card.revealed{background:linear-gradient(145deg,#0b8ca2,
 .webx-status{padding:10px 13px;border-top:1px solid #2a3b51;color:#9fb2c9;font-size:12px;background:#142136}
 @media(max-width:760px){.webx-wrap{grid-template-columns:1fr}.webx-address{flex-wrap:wrap}.webx-address input{flex-basis:100%}}
 
+
+/* Visible, themed scrollbars throughout the portal */
+html{scrollbar-width:thin;scrollbar-color:#8293a5 #e3e9ee}
+body{scrollbar-width:thin;scrollbar-color:#8293a5 #e3e9ee}
+.main{overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}
+.main>.crumb{position:sticky;top:0;z-index:4;flex-shrink:0}
+.sidebar,.columns{scrollbar-width:thin;scrollbar-color:#66788b #202a33}
+*::-webkit-scrollbar{width:11px;height:11px}
+*::-webkit-scrollbar-track{background:#e6ebef;border-radius:10px}
+*::-webkit-scrollbar-thumb{background:#9aa9b7;border:2px solid #e6ebef;border-radius:10px}
+*::-webkit-scrollbar-thumb:hover{background:#64798d}
+body.homework-theme,body.homework-theme .main{scrollbar-color:#20b9cc #111e29}
+body.homework-theme *::-webkit-scrollbar-track{background:#101b25}
+body.homework-theme *::-webkit-scrollbar-thumb{background:#287b8b;border-color:#101b25}
+body.homework-theme *::-webkit-scrollbar-thumb:hover{background:#36c5d5}
+.webx-side{max-height:430px;overflow-y:auto;scrollbar-width:thin}
+@media(max-width:760px){.main{padding-left:10px;padding-right:10px}.main>.crumb{margin-left:-10px;margin-right:-10px}}
+
 </style>
 </head>
 <body>
