@@ -20,9 +20,19 @@
 .gear{font-size:26px;color:#08a9c9}
 .layout{display:flex;min-height:calc(100vh - 84px)}
 .sidebar{width:250px;background:var(--side);flex:none;color:#8f969b}
-.nav{display:flex;align-items:center;min-height:56px;padding:10px 22px;gap:14px;border-bottom:1px solid #303030;font-size:15px}
-.nav.active{background:#3b3b3b;color:#fff}.nav .ico{width:30px;height:30px;border:1px solid #444;border-radius:50%;display:grid;place-items:center;color:#a9b1b5;font-size:16px}
-.nav.active .ico{background:#08afd0;color:white;border:0}
+.sidebar{position:relative;padding:0 0 18px;overflow:hidden}
+.sidebar:before{content:"";position:absolute;left:37px;top:28px;bottom:30px;width:2px;background:#3b3b3b;z-index:0}
+.nav{position:relative;z-index:1;display:flex;align-items:center;min-height:56px;padding:10px 20px;gap:14px;border:0;border-bottom:1px solid #303030;font-size:15px;line-height:1.55;cursor:pointer;transition:background .15s,color .15s}
+.nav:hover{background:#343434;color:#e4e7e9}
+.nav.active{background:#3b3b3b;color:#fff;box-shadow:inset 3px 0 #08afd0}
+.nav .ico{width:35px;height:35px;flex:none;border:2px solid #414141;border-radius:50%;background:#292929;display:grid;place-items:center;color:#92999e;font-size:16px;box-shadow:0 0 0 3px #292929}
+.nav.active .ico{background:#08afd0;color:#fff;border:0;box-shadow:0 0 0 3px #292929}
+.nav:focus-visible{outline:2px solid #08afd0;outline-offset:-3px}
+.sidebar.collapsed{width:72px}
+.sidebar.collapsed .nav{justify-content:center;padding:10px 8px}
+.sidebar.collapsed .nav>span:not(.ico){display:none}
+.sidebar.collapsed:before{left:35px}
+
 .main{flex:1;min-width:0;padding:0 14px 30px;overflow:hidden}
 .crumb{height:58px;background:#fff;margin:0 -14px 14px;padding:0 24px;display:flex;align-items:center;gap:12px;color:#333;font-size:25px}
 .crumb em{font-size:15px;color:#a5a5a5}.where{margin-left:auto;font-size:13px;color:#aaa}.where b{font-size:15px;color:#65717a;font-weight:400}
@@ -48,17 +58,17 @@ a{color:#08a9c9;text-decoration:none}.attendance{min-height:300px}
  <div class="topright"><div class="lang">🇬🇧 &nbsp; English　⌄</div><span style="font-size:24px">☎</span><span class="avatar">MT</span><b style="font-weight:500">Matthew TAYLOR　⌄</b><span class="gear">⚙</span></div>
 </header>
 <div class="layout">
-<aside class="sidebar">
- <div class="nav active"><span class="ico">⌂</span><span>Dashboard</span></div>
- <div class="nav"><span class="ico">▤</span><span>My Subjects</span></div>
- <div class="nav"><span class="ico">◷</span><span>My Timetable</span></div>
- <div class="nav"><span class="ico">✓</span><span>Attendance</span></div>
- <div class="nav"><span class="ico">♙</span><span>Behaviour</span></div>
- <div class="nav"><span class="ico">⌛</span><span>Detentions</span></div>
- <div class="nav"><span class="ico">▤</span><span>Reports</span></div>
- <div class="nav"><span class="ico">▦</span><span>Exam Timetables</span></div>
- <div class="nav"><span class="ico">✎</span><span>Homework - View homework through teams</span></div>
- <div class="nav"><span class="ico">▧</span><span>Important Documents</span></div>
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+ <button class="nav active" type="button" data-page="Dashboard" aria-current="page"><span class="ico">⌂</span><span>Dashboard</span></button>
+ <button class="nav" type="button" data-page="My Subjects"><span class="ico">▤</span><span>My Subjects</span></button>
+ <button class="nav" type="button" data-page="My Timetable"><span class="ico">◷</span><span>My Timetable</span></button>
+ <button class="nav" type="button" data-page="Attendance"><span class="ico">✓</span><span>Attendance</span></button>
+ <button class="nav" type="button" data-page="Behaviour"><span class="ico">♙</span><span>Behaviour</span></button>
+ <button class="nav" type="button" data-page="Detentions"><span class="ico">⌛</span><span>Detentions</span></button>
+ <button class="nav" type="button" data-page="Reports"><span class="ico">▤</span><span>Reports</span></button>
+ <button class="nav" type="button" data-page="Exam Timetables"><span class="ico">▦</span><span>Exam Timetables</span></button>
+ <button class="nav" type="button" data-page="Homework"><span class="ico">✎</span><span>Homework - View homework through teams</span></button>
+ <button class="nav" type="button" data-page="Important Documents"><span class="ico">▧</span><span>Important Documents</span></button>
 </aside>
 <main class="main">
  <div class="crumb"><span>⌂</span> Dashboard <em>Dashboard</em><div class="where">YOU ARE HERE:　<b>Home &gt; Dashboard</b></div></div>
@@ -88,7 +98,34 @@ a{color:#08a9c9;text-decoration:none}.attendance{min-height:300px}
 </main>
 </div>
 <script>
-document.querySelectorAll('.nav').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));item.classList.add('active')}));
-document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{b.textContent=b.textContent==='More'?'Close':'More'}));
+const sidebar=document.getElementById('sidebar');
+const navItems=[...sidebar.querySelectorAll('.nav')];
+const pageTitle=document.querySelector('.crumb');
+const pageTargets={
+ 'Dashboard':null,
+ 'My Subjects':document.querySelector('.columns section:first-child .panel'),
+ 'My Timetable':document.querySelector('.columns section:nth-child(2) .panel'),
+ 'Reports':document.querySelector('.third .panel:first-child'),
+ 'Attendance':document.querySelector('.attendance'),
+ 'Detentions':document.querySelector('.columns section:nth-child(2) .panel:nth-child(2)')
+};
+navItems.forEach(item=>item.addEventListener('click',()=>{
+ navItems.forEach(n=>{n.classList.remove('active');n.removeAttribute('aria-current')});
+ item.classList.add('active');item.setAttribute('aria-current','page');
+ const page=item.dataset.page;
+ const heading=pageTitle.querySelector('em');
+ if(heading) heading.textContent=page;
+ if(pageTargets[page]) pageTargets[page].scrollIntoView({behavior:'smooth',block:'start'});
+ else if(page==='Dashboard') window.scrollTo({top:0,behavior:'smooth'});
+}));
+const menuButton=document.querySelector('.hamb');
+menuButton.setAttribute('role','button');menuButton.setAttribute('tabindex','0');menuButton.setAttribute('aria-label','Toggle navigation');
+const toggleSidebar=()=>sidebar.classList.toggle('collapsed');
+menuButton.addEventListener('click',toggleSidebar);
+menuButton.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleSidebar()}});
+document.querySelectorAll('.panelhead button').forEach(b=>b.addEventListener('click',()=>{
+ const panel=b.closest('.panel');const table=panel.querySelector('table');
+ if(table){table.hidden=!table.hidden;b.textContent=table.hidden?'Show':'More'}
+}));
 </script>
 </body></html>
