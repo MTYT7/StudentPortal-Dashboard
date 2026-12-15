@@ -504,8 +504,8 @@ function renderExamTimetables(){
  const openSite=value=>{
   let raw=value.trim();if(!raw)return;
   let url;
-  if(/^https?:\\/\\//i.test(raw))url=raw;
-  else if(/^[\\w-]+(\\.[\\w-]+)+(:\\d+)?(\\/.*)?$/.test(raw))url='https://'+raw;
+  if(/^https?:\/\//i.test(raw))url=raw;
+  else if(/^[\w-]+(\.[\w-]+)+(:\d+)?(\/.*)?$/.test(raw))url='https://'+raw;
   else url='https://www.google.com/search?q='+encodeURIComponent(raw);
   try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))return;frame.src=parsed.href;document.querySelector('.webx-viewerbar span').textContent=parsed.hostname;}catch(e){}
  };
