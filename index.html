@@ -340,7 +340,7 @@ function openGame(index){
    if(g.kind==='dungeon')state={px:450,py:230,hp:3,relics:[],foes:[{x:130,y:110,hp:2},{x:760,y:330,hp:2}],slash:0,invuln:0};
    if(g.kind==='stack')state={blocks:[{x:300,w:300,y:390}],moving:{x:0,w:300,y:350,dir:1},speed:3.1,level:1};
    info.textContent='Score 0 · '+(g.kind==='dungeon'?'WASD / arrows to move · Space to strike':'Use the controls to play');
-   draw();if(!raf)raf=requestAnimationFrame(loop);
+   draw(1);if(!raf)raf=requestAnimationFrame(loop);
   }
   function drawDrift(dt){
    background();
