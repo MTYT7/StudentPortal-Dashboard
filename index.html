@@ -210,6 +210,7 @@ const knownPages={
  'Detentions':document.querySelector('.columns section:nth-child(2) .panel:nth-child(2)')
 };
 function showPage(page){
+ if(gameCleanup){gameCleanup();gameCleanup=null;}activeGame=null;
  navItems.forEach(n=>{n.classList.toggle('active',n.dataset.page===page);if(n.dataset.page===page)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
  if(page==='Dashboard'){main.innerHTML=dashboardMarkup;return}
  const target=knownPages[page];
