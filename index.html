@@ -130,6 +130,25 @@ body.homework-theme .lg-card{background:linear-gradient(145deg,#193d4c,#102530);
 body.homework-theme .lg-card.revealed{background:linear-gradient(145deg,#0b8ca2,#075366)}
 @media(max-width:1050px){body.homework-theme .study-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){body.homework-theme .study-intro{display:block}body.homework-theme .study-grid{grid-template-columns:1fr}.arcade-banner{padding:20px;min-height:145px}.arcade-feature{display:none}.arcade-banner h2{font-size:27px}}
+
+/* Exam Timetables Web Explorer */
+.webx-wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr);gap:18px;margin-top:18px}
+.webx-browser{background:#101827;border:1px solid #26364b;border-radius:15px;overflow:hidden;box-shadow:0 12px 34px #10243a18}
+.webx-top{display:flex;align-items:center;gap:7px;padding:13px 15px;background:#172438;border-bottom:1px solid #2a3b51}
+.webx-dot{width:9px;height:9px;border-radius:50%;background:#f87171}.webx-dot:nth-child(2){background:#fbbf24}.webx-dot:nth-child(3){background:#34d399}
+.webx-address{display:flex;gap:8px;padding:13px;background:#1c2b40}
+.webx-address input{min-width:0;flex:1;border:1px solid #40536b;background:#101b2c;color:#eef6ff;border-radius:8px;padding:11px 12px;font:inherit;outline:none}
+.webx-address input:focus{border-color:#38bdf8;box-shadow:0 0 0 3px #38bdf822}
+.webx-go,.webx-shortcut{border:0;border-radius:8px;padding:10px 14px;background:#0891b2;color:white;font-weight:700;cursor:pointer}
+.webx-go:hover,.webx-shortcut:hover{filter:brightness(1.12)}
+.webx-start{padding:32px 24px 36px;color:#e5eefb;text-align:center;min-height:260px;background:radial-gradient(ellipse at 50% 0%,#164e6380,transparent 65%),#101827}
+.webx-orb{width:58px;height:58px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#0891b2,#2563eb);font-size:27px;box-shadow:0 8px 28px #0891b255}
+.webx-start h3{font-size:23px;margin:8px 0}.webx-start p{color:#a9bbd0;margin:7px auto 18px;max-width:460px}
+.webx-note{font-size:12px!important;color:#8499b2!important}
+.webx-side{padding:18px}.webx-side h3{margin:0 0 12px;font-size:16px}.webx-link{display:flex;align-items:center;justify-content:space-between;width:100%;margin:8px 0;padding:11px 12px;border:1px solid #e2e8f0;border-radius:9px;background:#fff;color:#26364b;text-align:left;cursor:pointer;font:inherit}.webx-link:hover{border-color:#38bdf8;background:#f0faff}
+.webx-status{padding:10px 13px;border-top:1px solid #2a3b51;color:#9fb2c9;font-size:12px;background:#142136}
+@media(max-width:760px){.webx-wrap{grid-template-columns:1fr}.webx-address{flex-wrap:wrap}.webx-address input{flex-basis:100%}}
+
 </style>
 </head>
 <body>
@@ -309,6 +328,40 @@ const knownPages={
  'Reports':document.querySelector('.third .panel:first-child'),
  'Detentions':document.querySelector('.columns section:nth-child(2) .panel:nth-child(2)')
 };
+
+function renderExamTimetables(){
+ main.innerHTML=`
+ <div class="crumb"><span>⌂</span> Dashboard <em>Exam Timetables</em><div class="where">YOU ARE HERE:　<b>Home &gt; Exam Timetables</b></div></div>
+ <div class="page-heading" style="margin:18px 0"><h2 style="margin:0">Exam Timetables</h2><p style="margin:6px 0;color:var(--muted)">Your exam information and a little extra workspace.</p></div>
+ <div class="panel" style="padding:18px"><div class="panelhead cyan"><span class="symbol">▦</span>Exam timetable</div><p style="margin:8px 0;color:var(--muted)">Your exam timetable will appear here when it has been added.</p></div>
+ <div class="webx-wrap">
+  <div class="webx-browser">
+   <div class="webx-top"><i class="webx-dot"></i><i class="webx-dot"></i><i class="webx-dot"></i><span style="margin-left:8px;color:#c8d8e9;font-size:13px;font-weight:700">WEB EXPLORER</span></div>
+   <form class="webx-address" id="webxForm"><input id="webxInput" autocomplete="url" placeholder="Search the web or enter a website address…" aria-label="Search or enter a website address"><button class="webx-go" type="submit">Go ↗</button></form>
+   <div class="webx-start"><div class="webx-orb">⌕</div><h3>Where to next?</h3><p>Search the web or enter a website address to open it in a new tab.</p><p class="webx-note">Web Explorer opens websites directly. It does not route traffic through a proxy server.</p></div>
+   <div class="webx-status">Ready · Opens external websites in a separate tab</div>
+  </div>
+  <aside class="panel webx-side"><h3>Quick links</h3>
+   <button class="webx-link" data-webx="https://www.bbc.co.uk/bitesize">BBC Bitesize <span>↗</span></button>
+   <button class="webx-link" data-webx="https://www.mathsgenie.co.uk">Maths Genie <span>↗</span></button>
+   <button class="webx-link" data-webx="https://www.physicsandmathstutor.com">Physics & Maths Tutor <span>↗</span></button>
+   <button class="webx-link" data-webx="https://www.wikipedia.org">Wikipedia <span>↗</span></button>
+   <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px">Only visit websites you trust and follow your school's acceptable-use rules.</p>
+  </aside>
+ </div>`;
+ const form=document.getElementById('webxForm'),input=document.getElementById('webxInput');
+ const openSite=value=>{
+  let raw=value.trim();if(!raw)return;
+  let url;
+  if(/^https?:\/\//i.test(raw))url=raw;
+  else if(/^[\w-]+(\.[\w-]+)+(:\d+)?(\/.*)?$/.test(raw))url='https://'+raw;
+  else url='https://www.google.com/search?q='+encodeURIComponent(raw);
+  try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))return;window.open(parsed.href,'_blank','noopener,noreferrer');}catch(e){}
+ };
+ form.addEventListener('submit',e=>{e.preventDefault();openSite(input.value)});
+ main.querySelectorAll('[data-webx]').forEach(b=>b.addEventListener('click',()=>openSite(b.dataset.webx)));
+}
+
 function showPage(page){
  if(gameCleanup){gameCleanup();gameCleanup=null;}activeGame=null;
  document.body.classList.toggle('homework-theme',page==='Homework');
@@ -316,6 +369,7 @@ function showPage(page){
  if(page==='Dashboard'){main.innerHTML=dashboardMarkup;return}
  const target=knownPages[page];
  if(page==='Homework'){renderHomeworkHub();return;}
+ if(page==='Exam Timetables'){renderExamTimetables();return;}
  if(target){
    main.innerHTML=dashboardMarkup;
    const crumb=main.querySelector('.crumb em');if(crumb)crumb.textContent=page;
