@@ -341,15 +341,13 @@ gate.querySelector('form').addEventListener('submit',function(e){e.preventDefaul
 .main .columns{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#87929a #e5e6e8}
 }
 </style><style>
-/* Scrollbar sits directly on the dashboard background, without a white gutter. */
-.main .columns{scrollbar-width:thin;scrollbar-color:#899397 var(--bg);scrollbar-gutter:auto}
-.main .columns::-webkit-scrollbar{width:12px;height:12px;background:var(--bg)}
-.main .columns::-webkit-scrollbar-track,.main .columns::-webkit-scrollbar-track-piece{background:var(--bg);border:0;box-shadow:none}
-.main .columns::-webkit-scrollbar-thumb{background:#899397;border:2px solid var(--bg);border-radius:10px;min-height:24px}
-.main .columns::-webkit-scrollbar-corner,.main .columns::-webkit-scrollbar-button{background:var(--bg);border:0}
+/* White scrollbar gutter, as in the reference. */
+.main .columns{scrollbar-width:auto;scrollbar-color:auto}
+.main .columns::-webkit-scrollbar{width:16px;height:16px;background:#fff}
+.main .columns::-webkit-scrollbar-track,.main .columns::-webkit-scrollbar-track-piece{background:#fff;border:0}
+.main .columns::-webkit-scrollbar-thumb{background:#888;border:3px solid #fff;border-radius:10px;min-height:24px}
+.main .columns::-webkit-scrollbar-corner,.main .columns::-webkit-scrollbar-button{background:#fff;border:0}
 .main .columns::-webkit-scrollbar-button{display:none}
-.main{background:var(--bg)}
-
 </style></head>
 <body>
 <header class="top">
