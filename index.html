@@ -192,6 +192,26 @@ gate.querySelector('form').addEventListener('submit',function(e){e.preventDefaul
 });
 })();
 </script>
+<style>
+/* Dashboard proportions and panel styling based on the reference */
+@media(min-width:1251px){
+.brand,.sidebar{width:280px;flex-basis:280px}
+.top,.brand,.hamb,.school,.topright,.gear{height:74px}
+.layout{height:calc(100vh - 74px)}
+.sidebar{padding-top:0}
+.sidebar .nav{min-height:56px}
+.sidebar .nav[data-page="Homework"]{min-height:88px}
+.main .columns{padding:0 38px 10px;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.main .crumb{height:58px;flex-basis:58px;margin-bottom:14px}
+}
+.main .columns .panel{background:#f5f5f5;box-shadow:none;margin-bottom:30px}
+.main .columns .panelhead{height:62px;gap:16px}
+.main .columns .panelhead .symbol{font-size:42px}
+.main .columns table{background:#f5f5f5}
+.main .columns td{border-color:#ddd}
+.main .columns .empty-panel{min-height:170px;display:flex;align-items:center;justify-content:center;color:#65717a;font-size:15px;text-align:center}
+.main .columns .attendance .empty-panel{min-height:90px}
+</style>
 </head>
 <body>
 <header class="top">
@@ -209,7 +229,7 @@ gate.querySelector('form').addEventListener('submit',function(e){e.preventDefaul
  <a class="nav" href="#detentions" data-page="Detentions"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14M5 21h14M7 3l2 6 3 3 3-3 2-6M7 21l2-6 3-3 3 3 2 6"/></svg></span><span>Detentions</span></a>
  <a class="nav" href="#reports" data-page="Reports"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 11h7M9 14h7M9 17h5"/></svg></span><span>Reports</span></a>
  <a class="nav" href="#exam-timetables" data-page="Exam Timetables"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M6 9h2m2 0h8M6 12h2m2 0h8M6 15h2m2 0h8"/></svg></span><span>Exam Timetables</span></a>
- <a class="nav" href="#homework" data-page="Homework"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 17 11-11 3 3L8 20l-4 1zM14.5 7.5l3 3"/></svg></span><span>Homework</span></a>
+ <a class="nav" href="#homework" data-page="Homework"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 17 11-11 3 3L8 20l-4 1zM14.5 7.5l3 3"/></svg></span><span>Homework - View homework through teams</span></a>
  <a class="nav" href="#important-documents" data-page="Important Documents"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h4"/></svg></span><span>Important Documents</span></a>
 </aside>
 <main class="main">
@@ -223,17 +243,16 @@ gate.querySelector('form').addEventListener('submit',function(e){e.preventDefaul
   </section>
   <section>
    <div class="panel greenbox"><div class="panelhead green"><span class="symbol">◷</span>My Timetable<button>More</button></div>
-    <table><thead><tr><th>Period</th><th>Subject</th><th>Class</th><th>Teacher</th><th>Time</th></tr></thead><tbody>
-    <tr><td>AM</td><td>Tutorgroup</td><td>8A2</td><td>Mr J Ashby</td><td>08:30</td></tr><tr><td>1</td><td>Geography</td><td>8X/Ge2</td><td>Mr A Weston</td><td>08:50</td></tr><tr><td>2</td><td>Philosophy and Religion</td><td>8X/Pr2</td><td>Mr A George</td><td>09:40</td></tr><tr><td>3</td><td>Spanish</td><td>8X/Sp2</td><td>Miss M Garton-Jones</td><td>10:50</td></tr><tr><td>4</td><td>Computing</td><td>8X/Co3</td><td>Mr S Wells</td><td>11:40</td></tr><tr><td>PM</td><td>Tutorgroup</td><td>8A2</td><td>Mr J Ashby</td><td>13:10</td></tr><tr><td>5</td><td>Mathematics</td><td>8X/Ma1</td><td>Mrs R Kaur</td><td>13:30</td></tr><tr><td>6</td><td>English</td><td>8X/En1</td><td>Mrs H Lawrence</td><td>14:20</td></tr></tbody></table>
+    <div class="empty-panel">No Timetable data found</div>
    </div>
-   <div class="panel"><div class="panelhead orange"><span class="symbol">⌛</span>Detentions<button>More</button></div></div>
+   <div class="panel"><div class="panelhead orange"><span class="symbol">⌛</span>Detentions<button>More</button></div><div class="empty-panel">No Detentions data found</div></div>
   </section>
   <section class="third">
    <div class="panel orangebox"><div class="panelhead orange"><span class="symbol">▤</span>Reports<button>More</button></div>
-    <table><thead><tr><th>Published</th><th>Report</th></tr></thead><tbody><tr><td>20/07/2026</td><td><a href="#">2025-26 Report (Summer)</a></td></tr><tr><td>16/04/2026</td><td><a href="#">2025-26 Report (Spring)</a></td></tr><tr><td>08/01/2026</td><td><a href="#">2025-6 Report Part 2 (Autumn)</a></td></tr><tr><td>05/11/2025</td><td><a href="#">2025-26 Report (Autumn)</a></td></tr></tbody></table>
+    <table><thead><tr><th>Published</th><th>Report</th></tr></thead><tbody><tr><td>17/12/2026</td><td><a href="#">2026-7 Report (Autumn)</a></td></tr><tr><td>20/07/2026</td><td><a href="#">2025-26 Report (Summer)</a></td></tr><tr><td>16/04/2026</td><td><a href="#">2025-26 Report (Spring)</a></td></tr><tr><td>08/01/2026</td><td><a href="#">2025-6 Report Part 2 (Autumn)</a></td></tr><tr><td>05/11/2025</td><td><a href="#">2025-26 Report (Autumn)</a></td></tr></tbody></table>
    </div>
    <div class="panel attendance"><div class="atthead"><span class="check">✔</span><strong>Attendance</strong><em>Is Matthew TAYLOR at school?</em></div>
-    <table class="greenbox"><thead><tr><th>Period</th><th>Subject</th><th>Mark</th></tr></thead><tbody><tr><td>AM</td><td><a href="#">8A2</a></td><td style="color:#8bc34a;font-size:24px">●</td></tr><tr><td>PM</td><td><a href="#">8A2</a></td><td style="color:#8bc34a;font-size:24px">●</td></tr></tbody></table>
+    <table class="greenbox"><thead><tr><th>Period</th><th>Subject</th><th>Mark</th></tr></thead><tbody><tr><td colspan="3" class="empty-panel">No Attendance data found</td></tr></tbody></table>
    </div>
   </section>
  </div>
