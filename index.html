@@ -247,6 +247,25 @@ gate.querySelector('form').addEventListener('submit',function(e){e.preventDefaul
 .main .columns .atthead em{margin-top:4px}
 .main .columns .attendance .empty-panel{height:132px;min-height:132px}
 @media(min-width:761px) and (max-width:1100px){.columns{gap:12px;padding:12px 14px 0}.brand,.sidebar{width:220px;flex-basis:220px}.school{font-size:18px}.topright{gap:8px}.lang{width:105px;min-width:105px}}
+</style><style>
+/* Reference dashboard finishing details */
+@media(min-width:1101px){
+.main .columns{padding:12px 32px 0;gap:22px}
+.main .columns .panelhead{height:55px}
+.main .columns .panelhead button,.main .columns .atthead button{width:56px;height:34px;padding:0;font-size:13px}
+.main .columns th{height:46px}
+.main .columns td{height:39px}
+.main .columns .empty-panel{height:150px;min-height:150px}
+.main .columns .attendance .empty-panel{height:132px;min-height:132px}
+}
+.main .columns .atthead{position:relative}
+.main .columns .atthead button{position:absolute;right:10px;top:7px;background:#f7f7f7;border:1px solid #ddd;color:#aaa;cursor:pointer}
+.main .columns .atthead em{font-size:15px}
+.main .columns .panelhead .symbol svg{width:40px;height:40px}
+.main .columns .panelhead.orange{background:#eb533c}
+.main .columns .panelhead.cyan{background:#00afd0}
+.main .columns .panelhead.green,.main .columns .atthead{background:#89ba43}
+.main .columns .empty-panel{font-size:15px;color:#65717a}
 </style></head>
 <body>
 <header class="top">
@@ -287,7 +306,7 @@ gate.querySelector('form').addEventListener('submit',function(e){e.preventDefaul
     <table><thead><tr><th>Published</th><th>Report</th></tr></thead><tbody><tr><td>17/12/2026</td><td><a href="#">2026-7 Report (Autumn)</a></td></tr><tr><td>20/07/2026</td><td><a href="#">2025-26 Report (Summer)</a></td></tr><tr><td>16/04/2026</td><td><a href="#">2025-26 Report (Spring)</a></td></tr><tr><td>08/01/2026</td><td><a href="#">2025-6 Report Part 2 (Autumn)</a></td></tr><tr><td>05/11/2025</td><td><a href="#">2025-26 Report (Autumn)</a></td></tr></tbody></table>
    </div>
    <div class="panel attendance"><div class="atthead"><span class="check">✔</span><strong>Attendance</strong><em>Is Matthew TAYLOR at school?</em></div>
-    <table class="greenbox"><thead><tr><th>Period</th><th>Subject</th><th>Mark</th></tr></thead><tbody><tr><td colspan="3" class="empty-panel">No Attendance data found</td></tr></tbody></table>
+    <div class="empty-panel">No Attendance data found</div>
    </div>
   </section>
  </div>
