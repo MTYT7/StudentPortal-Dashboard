@@ -403,7 +403,7 @@ const navItems=[...sidebar.querySelectorAll('.nav')];
 const main=document.querySelector('.main');
 
 const dashboardMarkup=main.innerHTML;
-const activities=[{"name":"Slope","icon":"🎮","desc":"3D endless ball runner.","kind":"external","url":"https://www.y8.com/embed/slope"},{"name":"Subway Surfers: Houston","icon":"🚆","desc":"Endless runner.","kind":"external","url":"https://embed.phrell.com/game/4688"},{"name":"Moto X3M","icon":"🏍️","desc":"Motocross racing and stunt levels.","kind":"external","url":"https://embed.phrell.com/game/5347"},{"name":"Geometry Dash","icon":"🔷","desc":"Rhythm platforming.","kind":"external","url":"https://embed.phrell.com/game/4143"},{"name":"Geometry Dash Bloodbath","icon":"🔥","desc":"A challenging platforming level.","kind":"external","url":"https://embed.phrell.com/game/413"},{"name":"Pac-Man","icon":"🟡","desc":"Classic maze arcade.","kind":"external","url":"https://embed.phrell.com/game/4629"}];
+const activities=[{"name":"Slope","icon":"🟢","url":"https://www.y8.com/embed/slope","desc":"3D ball and slope challenge.","kind":"external"},{"name":"Slope 3","icon":"🟢","url":"https://yiogames.com/embed/slope-3/","desc":"3D ball and slope challenge.","kind":"external"},{"name":"Slope Run","icon":"🎮","url":"https://www.miniplay.com/embed/slope-run","desc":"3D ball and slope challenge.","kind":"external"},{"name":"Slope Xtreme","icon":"⚡","url":"https://www.miniplay.com/embed/slope-xtreme","desc":"3D ball and slope challenge.","kind":"external"},{"name":"Slide Down Slope","icon":"🔴","url":"https://www.miniplay.com/embed/slide-down-slope","desc":"3D ball and slope challenge.","kind":"external"},{"name":"Slope King","icon":"👑","url":"https://kral.games/embed/slope-king","desc":"3D ball and slope challenge.","kind":"external"},{"name":"Slope Ball","icon":"⚽","url":"https://www.gameflare.com/embed/slope-ball/","desc":"3D ball and slope challenge.","kind":"external"}];
 let activeGame=null,gameCleanup=null;
 function renderHomeworkHub(){
  const cards=activities.map((g,i)=>'<article class="study-card"><div class="study-card-top"><span class="study-card-icon">'+g.icon+'</span><h3>'+g.name+'</h3><span class="study-tag">'+(i===0?'FEATURED':'ARCADE')+'</span></div><p>'+g.desc+'</p><button class="game-btn" data-game="'+i+'">PLAY GAME　↗</button></article>').join('');
@@ -420,9 +420,9 @@ function openGame(index){
  const root=document.getElementById('localGame');
  const frame=document.createElement('iframe');
  frame.title=g.name;frame.src=g.url;
- frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+ frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-pointer-lock allow-forms');
  frame.setAttribute('allow','fullscreen');frame.style.cssText='display:block;width:100%;height:75vh;min-height:460px;border:0;background:#10141c;border-radius:8px';
- root.appendChild(frame);
+ root.appendChild(frame); const link=document.createElement('a');link.href=g.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open game separately ↗';link.style.cssText='display:inline-block;margin:10px;color:#9ddfff';root.appendChild(link);
  gameCleanup=()=>{frame.src='about:blank';frame.remove()};
 }
 const knownPages={
