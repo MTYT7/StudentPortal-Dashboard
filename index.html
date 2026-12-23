@@ -497,13 +497,13 @@ function showPage(page){
  }
  main.innerHTML='<div class="crumb">⌂　'+page+' <em>'+page+'</em></div><section class="page-placeholder"><h2>'+page+'</h2><p>This section is ready for its own page content. It is part of this dashboard replica; it is not connected to the school’s private Bromcom account.</p></section>';
 }
+let currentPage='Dashboard';
 navItems.forEach(item=>item.addEventListener('click',e=>{
  e.preventDefault();
- const page=item.dataset.page;
- history.pushState({page},'',item.getAttribute('href'));
- showPage(page);
+ currentPage=item.dataset.page;
+ showPage(currentPage);
 }));
-window.addEventListener('popstate',()=>{const hash=location.hash.slice(1);const item=navItems.find(n=>n.getAttribute('href')==='#'+hash);showPage(item?item.dataset.page:'Dashboard')});
+history.replaceState({page:'Dashboard'},'',location.pathname+location.search+'#dashboard');
 const menuButton=document.querySelector('.hamb');
 menuButton.setAttribute('role','button');menuButton.setAttribute('tabindex','0');menuButton.setAttribute('aria-label','Toggle navigation');
 const toggleSidebar=()=>sidebar.classList.toggle('collapsed');
@@ -527,9 +527,8 @@ captureKey.addEventListener('click',()=>{waitingForKey=true;captureKey.textConte
 document.addEventListener('keydown',e=>{
  if(waitingForKey){e.preventDefault();e.stopPropagation();if(['Escape','Tab','Enter'].includes(e.key)){captureKey.textContent='Choose another key';return}returnKey=e.key===' '?'Space':e.key;keyDisplay.textContent=returnKey;waitingForKey=false;captureKey.textContent='Change key';try{localStorage.setItem('portalReturnKey',returnKey)}catch(err){}return}
  if(settingsShade.style.display==='flex'&&e.key==='Escape'){closeSettings();return}
- if(e.key===returnKey&&activeGame){e.preventDefault();activeGame=null;history.pushState({page:'Dashboard'},'','#dashboard');showPage('Dashboard')}
+ if(e.key===returnKey&&activeGame){e.preventDefault();activeGame=null;currentPage='Dashboard';showPage('Dashboard')}
 });
-const initial=navItems.find(n=>n.getAttribute('href')===location.hash);
-if(initial)showPage(initial.dataset.page);
+showPage('Dashboard');
 </script>
 </body></html>
