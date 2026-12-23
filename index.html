@@ -212,7 +212,42 @@ gate.querySelector('form').addEventListener('submit',function(e){e.preventDefaul
 .main .columns .empty-panel{min-height:170px;display:flex;align-items:center;justify-content:center;color:#65717a;font-size:15px;text-align:center}
 .main .columns .attendance .empty-panel{min-height:90px}
 </style>
-</head>
+<style>
+/* Reference dashboard: desktop geometry and colours */
+:root{--bg:#e5e6e8;--side:#292929;--cyan:#00afd0;--green:#89ba43;--orange:#eb533c;--ink:#65717a}
+@media(min-width:761px){
+.top,.brand,.hamb,.school,.topright,.gear{height:60px}
+.layout{height:calc(100vh - 60px)}
+.brand,.sidebar{width:248px;flex-basis:248px}
+.brand{padding:0 18px;gap:12px;font-size:22px}
+.brand .logo{width:54px;height:52px}
+.hamb{width:56px;flex-basis:56px}
+.school{padding-left:8px;gap:14px}
+.sidebar{padding-top:0}
+.sidebar .nav{min-height:50px}
+.sidebar .nav[data-page="Homework"]{min-height:88px}
+.main{padding:0 12px 0 0}
+.crumb{height:50px;flex-basis:50px;margin:0 -12px 0 0;padding:0 20px;background:#f7f7f7}
+.columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:12px 32px 0;align-content:start}
+.third{grid-column:auto}
+.footer{margin:0 -12px 0 0;height:38px;flex-basis:38px}
+}
+.main .columns .panel{background:#f7f7f7;margin-bottom:26px}
+.main .columns .panelhead{height:55px;gap:14px;padding:0 10px}
+.main .columns .panelhead .symbol{width:40px;height:40px;display:grid;place-items:center;font-size:36px}
+.main .columns .panelhead .symbol svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.main .columns table{background:#f7f7f7}
+.main .columns th{height:46px;padding:8px 10px}
+.main .columns td{height:39px;padding:9px 10px;line-height:20px;border-bottom:1px solid #ddd}
+.main .columns section:first-child table{table-layout:fixed}
+.main .columns section:first-child th:first-child{width:50%}
+.main .columns .empty-panel{height:150px;min-height:150px;display:flex;align-items:center;justify-content:center}
+.main .columns .attendance{min-height:205px}
+.main .columns .atthead{height:73px;padding:14px 15px}
+.main .columns .atthead em{margin-top:4px}
+.main .columns .attendance .empty-panel{height:132px;min-height:132px}
+@media(min-width:761px) and (max-width:1100px){.columns{gap:12px;padding:12px 14px 0}.brand,.sidebar{width:220px;flex-basis:220px}.school{font-size:18px}.topright{gap:8px}.lang{width:105px;min-width:105px}}
+</style></head>
 <body>
 <header class="top">
  <div class="brand"><img class="logo" alt="Student Portal logo" src="https://www.bromcomvle.com/favicon.ico"><span>Student Portal</span></div>
@@ -236,19 +271,19 @@ gate.querySelector('form').addEventListener('submit',function(e){e.preventDefaul
  <div class="crumb"><span>⌂</span> Dashboard <em>Dashboard</em><div class="where">YOU ARE HERE:　<b>Home &gt; Dashboard</b></div></div>
  <div class="columns">
   <section>
-   <div class="panel"><div class="panelhead cyan"><span class="symbol">▤</span>My Subjects<button>More</button></div>
+   <div class="panel"><div class="panelhead cyan"><span class="symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 2h19l10 10v25H6zM25 2v11h10"/></svg></span>My Subjects<button>More</button></div>
     <table><thead><tr><th>Subject</th><th>Teacher</th></tr></thead><tbody>
-    <tr><td>Art</td><td>Mrs B Kalynka-Rogers</td></tr><tr><td>Computing</td><td>Mr S Wells</td></tr><tr><td>Dance</td><td>Mrs I Dragutu</td></tr><tr><td>Design Technology</td><td>Miss S Wrona</td></tr><tr><td>Drama</td><td>Miss N Purnell</td></tr><tr><td>English</td><td>Mrs H Lawrence</td></tr><tr><td>French</td><td>Miss I Woolford</td></tr><tr><td>Geography</td><td>Mr A Weston</td></tr><tr><td>History</td><td>Ms S Wallace</td></tr><tr><td>Mathematics</td><td>Mrs R Kaur</td></tr><tr><td>Music</td><td>Miss N Purnell</td></tr><tr><td>PE</td><td>Mr D Townsend</td></tr><tr><td>Philosophy and Religion</td><td>Mr A George</td></tr></tbody></table>
+    <tr><td>Art</td><td>Mrs B Kalynka-Rogers</td></tr><tr><td>Computing</td><td>Mr S Wells</td></tr><tr><td>Dance</td><td>Mrs I Dragutu</td></tr><tr><td>Design Technology</td><td>Miss S Wrona</td></tr><tr><td>Drama</td><td>Miss N Purnell</td></tr><tr><td>English</td><td>Mrs H Lawrence</td></tr><tr><td>French</td><td>Miss I Woolford</td></tr><tr><td>Geography</td><td>Mr A Weston</td></tr><tr><td>History</td><td>Ms S Wallace</td></tr><tr><td>Mathematics</td><td>Mrs R Kaur</td></tr><tr><td>Music</td><td>Miss N Purnell</td></tr><tr><td>PE</td><td>Mr D Townsend</td></tr><tr><td>Philosophy and Religion</td><td>Mr A George</td></tr><tr><td>PSCHE</td><td>Mrs E Jackson</td></tr></tbody></table>
    </div>
   </section>
   <section>
-   <div class="panel greenbox"><div class="panelhead green"><span class="symbol">◷</span>My Timetable<button>More</button></div>
+   <div class="panel greenbox"><div class="panelhead green"><span class="symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><path d="M20 9v12h-8"/></svg></span>My Timetable<button>More</button></div>
     <div class="empty-panel">No Timetable data found</div>
    </div>
-   <div class="panel"><div class="panelhead orange"><span class="symbol">⌛</span>Detentions<button>More</button></div><div class="empty-panel">No Detentions data found</div></div>
+   <div class="panel"><div class="panelhead orange"><span class="symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 3h28M6 37h28M9 4c0 10 4 12 11 16-7 4-11 7-11 16h22c0-9-4-12-11-16 7-4 11-6 11-16z"/></svg></span>Detentions<button>More</button></div><div class="empty-panel">No Detentions data found</div></div>
   </section>
   <section class="third">
-   <div class="panel orangebox"><div class="panelhead orange"><span class="symbol">▤</span>Reports<button>More</button></div>
+   <div class="panel orangebox"><div class="panelhead orange"><span class="symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 2h19l10 10v25H6zM25 2v11h10M12 19h17M12 25h17M12 31h17"/></svg></span>Reports<button>More</button></div>
     <table><thead><tr><th>Published</th><th>Report</th></tr></thead><tbody><tr><td>17/12/2026</td><td><a href="#">2026-7 Report (Autumn)</a></td></tr><tr><td>20/07/2026</td><td><a href="#">2025-26 Report (Summer)</a></td></tr><tr><td>16/04/2026</td><td><a href="#">2025-26 Report (Spring)</a></td></tr><tr><td>08/01/2026</td><td><a href="#">2025-6 Report Part 2 (Autumn)</a></td></tr><tr><td>05/11/2025</td><td><a href="#">2025-26 Report (Autumn)</a></td></tr></tbody></table>
    </div>
    <div class="panel attendance"><div class="atthead"><span class="check">✔</span><strong>Attendance</strong><em>Is Matthew TAYLOR at school?</em></div>
