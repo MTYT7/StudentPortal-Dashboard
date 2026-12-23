@@ -509,7 +509,7 @@ function renderExamTimetables(){
     <div class="webx-viewerbar"><span>maddox.page</span><a href="https://maddox.page" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
     <iframe class="webx-frame" id="webxFrame" src="https://maddox.page" title="Maddox page" loading="eager" referrerpolicy="no-referrer"></iframe>
    </div>
-   <div class="webx-status">Searches open in DuckDuckGo · Use “Open in new tab” if a site blocks embedding</div>
+   <div class="webx-status">Searches try Maddox · Use “Open in new tab” if a site blocks embedding</div>
   </div>
   <aside class="panel webx-side"><h3>Quick links</h3>
    <button class="webx-link" data-webx="https://maddox.page">maddox.page <span>↗</span></button>
@@ -533,7 +533,7 @@ function renderExamTimetables(){
   let url;
   if(/^https?:\/\//i.test(raw))url=raw;
   else if(/^[\w-]+(\.[\w-]+)+(:\d+)?(\/.*)?$/.test(raw))url='https://'+raw;
-  else {window.open('https://duckduckgo.com/?q='+encodeURIComponent(raw),'_blank','noopener,noreferrer');return;}
+  else url='https://maddox.page/?q='+encodeURIComponent(raw);
   try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))return;frame.src=parsed.href;document.querySelector('.webx-viewerbar span').textContent=parsed.hostname;document.querySelector('.webx-viewerbar a').href=parsed.href;}catch(e){}
  };
  form.addEventListener('submit',e=>{e.preventDefault();openSite(input.value)});
