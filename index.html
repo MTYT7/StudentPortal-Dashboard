@@ -350,7 +350,26 @@ gate.querySelector('form').addEventListener('submit',function(e){e.preventDefaul
 .main .columns::-webkit-scrollbar-button:vertical:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath fill='%2385898b' d='M0 6L4 1l4 5z'/%3E%3C/svg%3E")}
 .main .columns::-webkit-scrollbar-button:vertical:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath fill='%2385898b' d='M0 0l4 5 4-5z'/%3E%3C/svg%3E")}
 .main .columns::-webkit-scrollbar-corner{background:#fff}
-</style></head>
+</style><style>
+/* Realistic portal UI polish */
+.top{box-shadow:0 1px 4px #17232b12}
+.topright .avatar{border:2px solid #eef1f3;box-shadow:0 1px 2px #0002}
+.sidebar{box-shadow:inset -1px 0 #171717}
+.sidebar .nav.active:after{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--cyan)}
+.crumb{background:linear-gradient(180deg,#fff,#fafbfc);box-shadow:0 1px 2px #00000008}
+.columns{scrollbar-width:thin;scrollbar-color:#b9c2c8 transparent}
+.panel{border:1px solid #d9e0e4;border-radius:2px;overflow:hidden;box-shadow:0 1px 3px #2637460d}
+.panelhead button{border-radius:2px;transition:background .15s,border-color .15s}
+table{font-size:14px}th{font-size:13px;letter-spacing:.15px;padding:9px 10px}td{padding:9px 10px;color:#56636b}
+tbody tr{transition:background .12s}tbody tr:hover{background:#f2f8fa}tbody tr:last-child td{border-bottom:0}
+.main .columns .empty-panel{background:linear-gradient(180deg,#fff,#fbfcfd);font-size:14px;color:#89949b}
+.atthead button{border:1px solid #ffffff70;background:#ffffff18;color:#fff;border-radius:2px;padding:7px 13px;cursor:pointer}
+.atthead button:hover{background:#ffffff30}
+.footer{color:#89939a;letter-spacing:.05px}
+a:focus-visible,button:focus-visible,.nav:focus-visible{outline:2px solid #008eaa;outline-offset:2px}
+@media(max-width:760px){.panel{margin-bottom:17px}}
+</style>
+</head>
 <body>
 <header class="top">
  <div class="brand"><img class="logo" alt="Student Portal logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADsAAAA6AgMAAABzF8mFAAAADFBMVEX////hFCP0jJPvS1a1vjZxAAAAAXRSTlMAQObYZgAAAkBJREFUeNpl0jGIXFUUxvHf3DyXN28IKxGjoOhTjMoucWzETlatFOwipptFFGwEO2Ma325jQIhTSRDBiTayCWyaaKqZ0U7QIkhAMCYvYmQwSKbJ7HOz+67Fm10LT3O4nHO/P5zvg6+BbN5DnIDNugDdWBfIYiwJ9L/6LseRu88+CGrLJbpFqEAlm2LEkCBQvYPYiFOpYZs1gr1a2JujAZtCqIQparoEdaI9/3IvGA26JYaMSJj2emuwAS06r7a/xO5x2VmBLYfg+8IXDe+eFF7+/cX1Rq9XD7Acr08gXO/1KozuvFHT0rl9wbHAtcud3VfQLYVhIZzIBkcLfDvmYqn73nJ5sBKyR8ZLnHE6LflI0no6XLnRG516XBw70dLd/DhWw2HYrli8PQjK5NaCD1rTCp+vJLX80xdA1N8RQs6aUzENyIVypVwq/okmaRxLBjpbmzFerMST2+f+jkXYGhJVVrx9TCxCvX11vLPe96PB6uAvLBZ8Q6g2Nj4pmvuHCRSzAQcsLC4v3bys9cvhX+87PA6Nef95JFzTWcWwMJz7f6DEJZ6Z+xlhhVbzzvaNbnhHWnOpJl9/zOYydlYlhGIB7SlIeOyB7MZ+ABKGL82QZBtahYTJuYM/4P7X+Qm6xfNYjL3dD6cNNsXd8w+dv3VBshe/2fF337ySN/NqP5QCM0WBNK0bfv/onTbCn0+cIZD10xz54FCz/2j5GVRn33+LwFZ+tYBLcZ2EvLjZHpA+lT5M4LnTP+f4bem1J/2v/gUKIdHWxnTzHAAAAABJRU5ErkJggg=="><span>Student Portal</span></div>
