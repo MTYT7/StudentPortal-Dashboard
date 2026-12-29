@@ -369,7 +369,7 @@ tbody tr{transition:background .12s}tbody tr:hover{background:#f2f8fa}tbody tr:l
 a:focus-visible,button:focus-visible,.nav:focus-visible{outline:2px solid #008eaa;outline-offset:2px}
 @media(max-width:760px){.panel{margin-bottom:17px}}
 </style>
-</head>
+<style>.webx-navbtn{width:29px;height:27px;flex:0 0 29px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;color:#334155;font-size:17px;cursor:pointer}.webx-navbtn:hover{background:#dceaf3;border-color:#94a3b8}.webx-viewerbar #webxHost{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.webx-status{min-height:38px;line-height:1.5}.webx-address input{font-size:14px}</style></head>
 <body>
 <header class="top">
  <div class="brand"><img class="logo" alt="Student Portal logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADsAAAA6AgMAAABzF8mFAAAADFBMVEX////hFCP0jJPvS1a1vjZxAAAAAXRSTlMAQObYZgAAAkBJREFUeNpl0jGIXFUUxvHf3DyXN28IKxGjoOhTjMoucWzETlatFOwipptFFGwEO2Ma325jQIhTSRDBiTayCWyaaKqZ0U7QIkhAMCYvYmQwSKbJ7HOz+67Fm10LT3O4nHO/P5zvg6+BbN5DnIDNugDdWBfIYiwJ9L/6LseRu88+CGrLJbpFqEAlm2LEkCBQvYPYiFOpYZs1gr1a2JujAZtCqIQparoEdaI9/3IvGA26JYaMSJj2emuwAS06r7a/xO5x2VmBLYfg+8IXDe+eFF7+/cX1Rq9XD7Acr08gXO/1KozuvFHT0rl9wbHAtcud3VfQLYVhIZzIBkcLfDvmYqn73nJ5sBKyR8ZLnHE6LflI0no6XLnRG516XBw70dLd/DhWw2HYrli8PQjK5NaCD1rTCp+vJLX80xdA1N8RQs6aUzENyIVypVwq/okmaRxLBjpbmzFerMST2+f+jkXYGhJVVrx9TCxCvX11vLPe96PB6uAvLBZ8Q6g2Nj4pmvuHCRSzAQcsLC4v3bys9cvhX+87PA6Nef95JFzTWcWwMJz7f6DEJZ6Z+xlhhVbzzvaNbnhHWnOpJl9/zOYydlYlhGIB7SlIeOyB7MZ+ABKGL82QZBtahYTJuYM/4P7X+Qm6xfNYjL3dD6cNNsXd8w+dv3VBshe/2fF337ySN/NqP5QCM0WBNK0bfv/onTbCn0+cIZD10xz54FCz/2j5GVRn33+LwFZ+tYBLcZ2EvLjZHpA+lT5M4LnTP+f4bem1J/2v/gUKIdHWxnTzHAAAAABJRU5ErkJggg=="><span>Student Portal</span></div>
@@ -460,13 +460,13 @@ function renderExamTimetables(){
  <div class="panel" style="padding:18px"><div class="panelhead cyan"><span class="symbol">▦</span>Exam timetable</div><p style="margin:8px 0;color:var(--muted)">Your exam timetable will appear here when it has been added.</p></div>
  <div class="webx-wrap">
   <div class="webx-browser">
-   <div class="webx-top"><i class="webx-dot"></i><i class="webx-dot"></i><i class="webx-dot"></i><span style="margin-left:8px;color:#c8d8e9;font-size:13px;font-weight:700">WEB EXPLORER</span></div>
-   <form class="webx-address" id="webxForm"><input id="webxInput" autocomplete="url" placeholder="Search the web or enter a website address…" aria-label="Search or enter a website address"><button class="webx-go" type="submit">Go ↗</button></form>
+   <div class="webx-top"><i class="webx-dot"></i><i class="webx-dot"></i><i class="webx-dot"></i><span style="margin-left:8px;color:#c8d8e9;font-size:13px;font-weight:700">WEB EXPLORER</span><span style="margin-left:auto;color:#91a6bd;font-size:11px">PORTAL BROWSER</span></div>
+   <form class="webx-address" id="webxForm"><input id="webxInput" autocomplete="url" spellcheck="false" placeholder="Search the web or enter a website address…" aria-label="Search or enter a website address"><button class="webx-go" type="submit">Go ↗</button></form>
    <div class="webx-viewer">
-    <div class="webx-viewerbar"><span>maddox.page</span><a href="https://maddox.page" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
-    <iframe class="webx-frame" id="webxFrame" src="https://maddox.page" title="Maddox page" loading="eager" referrerpolicy="no-referrer"></iframe>
+    <div class="webx-viewerbar"><div style="display:flex;align-items:center;gap:6px;min-width:0"><button type="button" class="webx-navbtn" id="webxBack" title="Back">←</button><button type="button" class="webx-navbtn" id="webxForward" title="Forward">→</button><button type="button" class="webx-navbtn" id="webxReload" title="Reload">↻</button><span id="webxHost">maddox.page</span></div><a id="webxExternal" href="https://maddox.page" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
+    <iframe class="webx-frame" id="webxFrame" src="https://maddox.page" title="Web Explorer browser" loading="eager" referrerpolicy="no-referrer"></iframe>
    </div>
-   <div class="webx-status">Searches try Maddox · Use “Open in new tab” if a site blocks embedding</div>
+   <div class="webx-status" id="webxStatus" role="status" aria-live="polite">Ready · Search with Maddox or enter a website address. Some websites block embedded browsers.</div>
   </div>
   <aside class="panel webx-side"><h3>Quick links</h3>
    <button class="webx-link" data-webx="https://maddox.page">maddox.page <span>↗</span></button>
@@ -484,16 +484,21 @@ function renderExamTimetables(){
    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px">Only visit websites you trust and follow your school's acceptable-use rules.</p>
   </aside>
  </div>`;
- const form=document.getElementById('webxForm'),input=document.getElementById('webxInput'),frame=document.getElementById('webxFrame');
- const openSite=value=>{
-  let raw=value.trim();if(!raw)return;
-  let url;
-  if(/^https?:\/\//i.test(raw))url=raw;
-  else if(/^[\w-]+(\.[\w-]+)+(:\d+)?(\/.*)?$/.test(raw))url='https://'+raw;
-  else url='https://maddox.page/?q='+encodeURIComponent(raw);
-  try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))return;frame.src=parsed.href;document.querySelector('.webx-viewerbar span').textContent=parsed.hostname;document.querySelector('.webx-viewerbar a').href=parsed.href;}catch(e){}
+ const form=document.getElementById('webxForm'),input=document.getElementById('webxInput'),frame=document.getElementById('webxFrame'),host=document.getElementById('webxHost'),external=document.getElementById('webxExternal'),status=document.getElementById('webxStatus');
+ const historyList=['https://maddox.page'];let historyIndex=0;
+ const setStatus=message=>{status.textContent=message};
+ const loadUrl=(url,remember=true)=>{
+  try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error('Only HTTP and HTTPS websites are supported.');
+   if(remember){historyList.splice(historyIndex+1);historyList.push(parsed.href);historyIndex=historyList.length-1;}
+   frame.src=parsed.href;host.textContent=parsed.hostname;external.href=parsed.href;input.value=parsed.href;setStatus('Opening '+parsed.hostname+' · If it stays blank, the website may block embedded browsing.');
+  }catch(error){setStatus(error.message||'That address could not be opened.');}
  };
+ const openSite=value=>{const raw=value.trim();if(!raw)return;let url;if(/^https?:\/\//i.test(raw))url=raw;else if(/^[\w-]+(\.[\w-]+)+(:\d+)?(\/.*)?$/.test(raw))url='https://'+raw;else url='https://maddox.page/?q='+encodeURIComponent(raw);loadUrl(url);};
  form.addEventListener('submit',e=>{e.preventDefault();openSite(input.value)});
+ document.getElementById('webxBack').addEventListener('click',()=>{if(historyIndex>0){historyIndex--;loadUrl(historyList[historyIndex],false)}else setStatus('You are at the first page in this session.')});
+ document.getElementById('webxForward').addEventListener('click',()=>{if(historyIndex<historyList.length-1){historyIndex++;loadUrl(historyList[historyIndex],false)}else setStatus('There is no forward page in this session.')});
+ document.getElementById('webxReload').addEventListener('click',()=>{frame.src=frame.src;setStatus('Refreshing page…')});
+ frame.addEventListener('load',()=>setStatus('Page loaded · Some sites restrict embedded browsing.'));
  main.querySelectorAll('[data-webx]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.webx;openSite(b.dataset.webx)}));
 }
 
